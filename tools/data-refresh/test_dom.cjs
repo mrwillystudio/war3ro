@@ -35,6 +35,7 @@ async function ready(dom){for(let n=0;n<150;n++){if(dom.window.RODB?.meta.versio
  await route('#craft');assert(d.querySelector('.recipe-card'));d.querySelector('[data-action="recipe-add"]').click();await route('#plan');assert(d.querySelector('#main').textContent.includes('草帽'));checks.push('existing recipe-1 plan compatibility');
  for(const hash of ['#cards','#sockets','#sets','#world','#world?p=workspace','#about']){await route(hash);checks.push('route '+hash);}
  await require('./test_locations.cjs')(w,route,checks);
+ await require('./test_search.cjs')(w,route,checks);
  await route('#world?p=workspace');assert(d.querySelector('.workspace-heading'));checks.push('hidden workspace available');
  const point=d.querySelector('#world-map [data-action="map-point"]');
  assert(point,'actual world map point');point.click();await delay(30);
