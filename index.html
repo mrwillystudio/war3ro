@@ -394,6 +394,28 @@ kbd{background:#F9F2E9;border-color:#E8DBCC;color:#756960}
 @media(max-width:760px){.workspace-heading{display:block;margin-bottom:18px}.workspace-heading>.btn{margin-top:12px;padding:8px 12px}.workspace-heading .page-intro h1{font-size:25px}.workspace-notice{font-size:11px}.workspace-layout{grid-template-columns:1fr!important}.workspace-panel{position:static;max-height:none}.workspace-list{max-height:410px}.workspace-layout .map-viewport{min-height:0;aspect-ratio:1}.workspace-field input,.workspace-batch input{font-size:16px}.workspace-field{font-size:12px}.workspace-heading .page-intro p{font-size:12px}}
 
 .map-regions .region-label{transform:none;pointer-events:none}
+.world-filters .filter-select{max-width:100%;min-width:190px}
+.world-filters .filter-count{font-size:12px!important;color:#586852}
+.world-filters .filter-top{margin-bottom:0}
+.world-map-panel .map-viewport{min-height:0;width:100%}
+.world-map-panel .map-surface.focus-room .map-point:not(.selected){width:10px;height:10px}
+.world-map-panel .map-surface.focus-room .region-label.floor-label{font-size:1.3px;stroke-width:.18}
+@media(max-width:760px){
+ .world-filters .filter-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .world-filters .filter-top .filter-select{grid-column:1/-1;min-width:0;width:100%;max-width:none;min-height:42px}
+ .world-filters .filter-count{margin:0}
+ .world-map-panel .map-surface.focus-room .region-label.floor-label{font-size:1.8px}
+ .world-map-panel .map-surface.focus-room .map-point:not(.selected){width:8px;height:8px}
+}
+.world-floors{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;border-top:1px solid var(--line);padding:13px 0 0}
+.world-floors button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 13px;min-height:38px;background:#fff;border:1px solid #dbe1d9;border-radius:10px;color:#49584b;font-size:13px;font-weight:600}
+.world-floors button:hover{border-color:#9580b5}
+.world-floors button[aria-pressed=true]{background:#68558e;border-color:#68558e;color:white}
+.world-floors small{font-size:11px;font-weight:400;font-variant-numeric:tabular-nums}
+.world-area-detail .subregion p,.region-index-focus .subregion p{font-size:12px;line-height:1.65;color:#5b685a;margin:0 0 10px}
+.world-area-detail .subregion h4,.region-index-focus .subregion h4{font-size:14px;color:#465d43;margin:0 0 5px}
+.map-regions .region-label.floor-label{font-size:1.95px;stroke-width:.29;stroke:rgba(27,27,42,.87)}
+@media(max-width:760px){.world-floors button{min-height:42px;flex:1 1 auto;padding:7px 10px}.world-floors small{display:none}.map-regions .region-label.floor-label{font-size:2.4px}}
 .spawn-list{display:grid;gap:7px;margin:12px 0 16px}
 .spawn-row{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
 .spawn-row:hover,.spawn-row.active{background:#e1f4f6;border-color:#7cc8d4}
@@ -445,7 +467,7 @@ kbd{background:#F9F2E9;border-color:#E8DBCC;color:#756960}
 <script src="./atlas-data/part-11.js"></script>
 <script src="./atlas-data/part-12.js"></script>
 <script>window.RODB=JSON.parse(window.__atlasParts.join(""));delete window.__atlasParts;</script><script src="./atlas-data/model-previews-v11.js"></script><script src="./atlas-data/model-previews-lowkey.js"></script><script src="./atlas-data/map-corrections-r85.js"></script><script src="./atlas-data/update-70b07.js?v=70b07-ec9ffd6c"></script><script src="./atlas-data/model-previews-front-70b07.js?v=1ef78cd241fa"></script><script src="./atlas-data/update-70c08.js?v=adaae44bdca4"></script>
-<script src="./atlas-data/locations-70c08.js?v=c74fbe23cfe0"></script>
+<script src="./atlas-data/locations-70c08.js?v=82cf40dcead0"></script>
 <script>/* RO ATLAS · v68 — dependency-free, offline-first reference interface. */
 'use strict';
 (() => {
@@ -526,7 +548,7 @@ const lower=v=>String(v??'').normalize('NFKC').toLowerCase();
 const has=(text,q)=>lower(text).includes(lower(q));
 const missingNote='— 表示尚未確認；數值為未受外部增益的生成值。';
 const technicalAbility=a=>!!a&&(a.internal||/^(模型(?:－|-)|物品欄|物品(?:－|-)Trigger|標籤(?:－|-)|護甲類型|狀態(?:－|-)|不可復活|死後復活)/.test(a.name||''));
-const unitText=m=>[m.name,m.id,m.armorName,m.grade,...m.zones.map(z=>A.get(z)?.name),m.locationLabelOverride,...m.abilities.filter(a=>!technicalAbility(a)).map(a=>a.name),...((m.mvpSkills?.mechanics)||[]).map(a=>a.name),...(byMonster.get(m.id)||[]).map(d=>I.get(d.item)?.name)].join(' ');
+const unitText=m=>[m.name,m.id,m.armorName,m.grade,...m.zones.map(z=>monsterAreaName(m,z)),m.locationLabelOverride,...m.abilities.filter(a=>!technicalAbility(a)).map(a=>a.name),...((m.mvpSkills?.mechanics)||[]).map(a=>a.name),...(byMonster.get(m.id)||[]).map(d=>I.get(d.item)?.name)].join(' ');
 const attackDistance=m=>m.attackEnabled===false?'無一般攻擊':m.attackRange!=null?num(m.attackRange):'—';
 const itemText=i=>[i.name,i.rawName,i.description,i.category,i.slot,i.job,i.series,i.element,i.attackValue,i.defenseValue,i.weaponLevel,i.acquisitionKeywords,...(i.shopSources||[]).map(s=>s.name)].join(' ');
 const named=(id)=>I.get(id)?.name||id;
@@ -541,14 +563,20 @@ const shopPriceText=i=>{const offers=verifiedShopPrices(i),keys=new Set(offers.m
 const priceLabel=i=>{if(i?.buyPrice||i?.shopSources?.length)return '商店價格 '+shopPriceText(i);const value=priceAmount(i);return value!==null&&value>0?'物件定價 '+priceText(i):'尚未確認商店販售';};
 const broadSlot=i=>{const raw=[i?.name,i?.slot,i?.category].filter(Boolean).join(' ');if(i?.family?.startsWith('W')||/(劍|刀|槍|矛|弓|斧|鈍器|拳刃|拳套|鞭|樂器|書|杖|仗|飛鏢|武器)/.test(raw))return '武器';if(i?.family?.startsWith('H')||/頭/.test(raw))return '頭飾';if(i?.family?.startsWith('C')||/(盔甲|鎧甲|衣)/.test(raw))return '盔甲';if(i?.family?.startsWith('S')||/盾/.test(raw))return '盾';if(i?.family?.startsWith('P')||/披肩/.test(raw))return '披肩';if(i?.family?.startsWith('F')||/(鞋|靴)/.test(raw))return '鞋子';if(i?.family?.startsWith('A')||/裝飾品/.test(raw))return '裝飾品';return '其他';};
 const areaName=p=>A.get(p.area)?.name||p.areaName||'未標區域';
-const pinLabel=p=>[areaName(p),p.floor?.replace(/^F(\d+)$/,'$1F'),p.approximateArea?'野外概略分區':''].filter(Boolean).join(' · ');
+const floorName=(areaId,key)=>A.get(areaId)?.floors?.find(f=>f.key===key)?.name||key?.replace(/^F(\d+)$/,'$1F');
+const monsterFloors=(m,z)=>A.get(z)?.floors?A.get(z).subregions.filter(s=>s.monsters.includes(m.id)):[];
+function monsterAreaName(m,z){
+ const floors=monsterFloors(m,z);
+ return [A.get(z)?.name,...floors.map(f=>f.name)].join(' ');
+}
+const pinLabel=p=>[areaName(p),floorName(p.area,p.floor),p.approximateArea?'野外概略分區':''].filter(Boolean).join(' · ');
 const ambiguousNames=new Set(visibleMonsters.filter((m,i,all)=>all.some(x=>x.id!==m.id&&x.name===m.name)).map(m=>m.name));
 const displayMonster=m=>ambiguousNames.has(m.name)?m.name+' · '+m.id:m.name;
 const hasEvent=m=>!!(m.summonGuide||m.isGlobalRandomSpawn||m.encounters?.length||m.dynamicSpawnSources?.length);
 const appearance=m=>m.placements.length?'地圖預放':hasEvent(m)?'條件／隨機':m.zones.length?'僅知地區':'待確認';
 const loc=m=>{
- const fixed=[...new Set(m.placements.map(areaName))];
- const other=m.zones.map(z=>A.get(z)?.name).filter(n=>n&&!fixed.includes(n));
+ const fixed=[...new Set(m.placements.map(p=>[areaName(p),A.get(p.area)?.floors&&floorName(p.area,p.floor)].filter(Boolean).join(' ')))];
+ const other=m.zones.filter(z=>!m.placements.some(p=>p.area===z)).map(z=>monsterAreaName(m,z));
  if(fixed.length)return fixed.join('・')+(other.length?' · 條件出沒於'+other.join('・'):'');
  const where=other.join('・')||m.locationLabelOverride||m.locationStatus;
  return where?(hasEvent(m)&&other.length?'條件出現 · ':'')+where:'出沒地點待確認';
@@ -620,15 +648,49 @@ function renderCraft(){const f=filters.craft,all=D.recipes.filter(r=>has([named(
 function setDesc(s){const lines=s.description.split('\n'),target=s.name==='抗魔套裝'?'護魔':s.name.replace('套裝','');let active=false,result=[];for(const line of lines){if(/^\(.+?\)套裝/.test(line)){active=line.includes('('+target+')');if(active&&!result.includes(line))result.push(line);}else if(active&&line.startsWith('-')&&!result.includes(line))result.push(line);else if(!line||line.includes('卡片屬性'))active=false;}return result.join('\n')||s.description.split('\n\n')[0]||'詳見物品說明與觸發資料。';}
 function setCard(s,n){return `<article class="set-card"><span class="set-number">${String(n+1).padStart(2,'0')}</span><div class="eyebrow">${s.groups.length} 個裝備條件</div><h2>${esc(s.name)}</h2><div class="set-members">${s.groups.map(g=>{const i=g.items.map(id=>I.get(id)).find(i=>i&&!i.variant)||I.get(g.items[0]);return goBtn('i',i?.id||g.items[0],`${itemArt(i)}${esc(i?.name||g.label)}`);}).join('')}</div><div class="set-description">${esc(setDesc(s))}</div>${goBtn('s',s.id,`套裝條件與資料依據 ${ic('arrowUp')}`,'text-link')}</article>`;}
 function renderSets(){const f=filters.sets,list=D.sets.filter(s=>(s.groups?.length||0)>=2&&has([s.name,s.description,...s.itemIds.map(named)].join(' '),f.q));return intro('套裝收藏','','只收錄至少 2 件裝備條件才能成立的套裝；單件唯一啟用效果只留在物品說明。','套裝查詢')+`<div class="filter-panel"><div class="filter-top">${localSearch(f.q,'搜尋套裝、組成裝備或效果…')}<span class="filter-count">${list.length} 組真正套裝</span></div></div><div class="set-grid">${list.map(setCard).join('')||empty('沒有符合條件的套裝。')}</div>${note('真正套裝至少包含 2 個裝備判斷族群。同一族群的嵌卡變體可共用判斷；單件唯一啟用不在套裝收藏另列。')}`;}
-function worldPool(){return visibleMonsters.filter(m=>m.zones.length&&(world.area==='all'||(workspace.enabled?placementsForArea(m,world.area).length:m.zones.includes(world.area)))&&(world.monster==='all'||m.id===world.monster)).sort((a,b)=>(a.level??Infinity)-(b.level??Infinity)||a.name.localeCompare(b.name,'zh-Hant'));}
-const placementsForArea=(m,areaId)=>areaId==='all'?(m.placements||[]):(m.placements||[]).filter(p=>p.area===areaId);
+function floorFor(areaId,key,monster='all'){
+ if(!key)return;
+ return A.get(areaId)?.subregions.find(s=>s.key===key&&(monster==='all'||s.monsters.includes(monster)));
+}
+function worldPool(){
+ const floor=floorFor(world.area,world.floor);
+ return visibleMonsters.filter(m=>m.zones.length&&
+   (world.area==='all'||(workspace.enabled?placementsForArea(m,world.area).length:m.zones.includes(world.area)))&&
+   (!floor||floor.monsters.includes(m.id))&&(world.monster==='all'||m.id===world.monster))
+   .sort((a,b)=>(a.level??Infinity)-(b.level??Infinity)||a.name.localeCompare(b.name,'zh-Hant'));
+}
+const placementsForArea=(m,areaId,floor)=>areaId==='all'?m.placements:m.placements.filter(p=>p.area===areaId&&(!floor||p.floor===floor));
+function floorSelector(a){
+ if(!a?.floors||world.shop)return '';
+ const options=[{key:'',name:'全部'},...a.floors];
+ return `<div class="world-floors" role="group" aria-label="${esc(a.name)}分區">${options.map(f=>{
+   const count=f.key?a.mapRegions.find(r=>r.floor===f.key).placements:a.count;
+   return `<button data-action="world-floor" data-value="${esc(f.key)}" aria-pressed="${(world.floor||'')===f.key}">${esc(f.name)}${world.monster==='all'?`<small>${count} 點</small>`:''}</button>`;
+ }).join('')}</div>`;
+}
+function chooseFloor(key){
+ const floor=floorFor(world.area,key);
+ if(floor&&!floor.monsters.includes(world.monster))world.monster='all';
+ world.floor=floor?.key;
+ world.zoom=floor?3:1;
+ render();
+ $('.world-floors [aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function centerFloor(){
+ if(route!=='world'||!world.floor||world.zoom<=1)return;
+ const v=$('#world-map'),r=A.get(world.area)?.mapRegions.find(r=>r.floor===world.floor);
+ if(!v||!r)return;
+ const size=v.querySelector('.map-surface').clientWidth;
+ v.scrollLeft=size*r.center[0]/100-v.clientWidth/2;
+ v.scrollTop=size*r.center[1]/100-v.clientHeight/2;
+}
 function pointGrade(m){return m.grade==='MVP'?'grade-mvp':m.grade==='BOSS'?'grade-boss':m.grade==='活動'?'grade-event':'grade-normal';}
 function areaSubregions(a,only='all'){
  if(!a)return '';
  const allowed=id=>a.visibleMonsters.includes(id)&&(only==='all'||only===id);
  const chip=(m,section)=>{
-  const pins=placementsForArea(m,a.id);
-  const count=['東區','西區','洞窟','F1','F2'].includes(section)?pins.filter(p=>p.floor===section).length:pins.length;
+  const key=section?.key||(['東區','西區','洞窟','F1','F2'].includes(section?.name)?section.name:null);
+  const count=placementsForArea(m,a.id,key).length;
   const label=count?count+' 點':hasEvent(m)?'條件':'僅知地區';
   return goBtn('m',m.id,`<span class="grade-dot ${pointGrade(m)}"></span>${esc(displayMonster(m))} <small>${label}</small>`,'area-monster-chip','data-tab="map"');
  };
@@ -636,32 +698,38 @@ function areaSubregions(a,only='all'){
  if(!a.visibleMonsters.length)return '<p class="map-help">這個地區尚無已確認的魔物紀錄。</p>';
  if(!a.subregions.length)return `<div class="area-monster-cloud">${list(a.visibleMonsters)}</div>`;
  return `<div class="subregion-list">${a.subregions.map(sr=>{
-  const chips=list(sr.monsters,sr.name);
+  if(world.floor&&sr.key!==world.floor)return '';
+  const chips=list(sr.monsters,sr);
   return chips?`<section class="subregion"><h4>${esc(sr.displayName||sr.name)}</h4>${sr.source?`<p>${esc(sr.source)}</p>`:''}<div>${chips}</div></section>`:'';
  }).join('')}</div>`;
 }
-function locationPanel(m,selected='all'){
- const rows=m.zones.map(z=>{
-  const a=A.get(z),pins=placementsForArea(m,z),events=(m.encounters||[]).filter(e=>e.area===z);
-  const note=pins.find(p=>p.changeNote)?.changeNote;
-  const labels=events.map(e=>e.label);
-  const floors=[...new Set(pins.map(p=>p.floor).filter(Boolean))];
-  if(floors.length)labels.unshift(floors.map(f=>f.replace(/^F(\d+)$/,'$1F')+' '+pins.filter(p=>p.floor===f).length+' 點').join(' · '));
-  if(pins.some(p=>p.approximateArea))labels.push('野外概略分區');
-  if(note)labels.push(note);
-  if(!pins.length&&!labels.length)labels.push(m.summonGuide?.kind||'僅確認地區');
-  return `<button class="spawn-row ${selected===z?'active':''}" data-action="world-monster" data-id="${m.id}" data-area="${z}">
-    <span><b>${esc(a.name)}</b>${labels.length?`<small>${esc(labels.join(' · '))}</small>`:''}</span>
-    <strong>${pins.length?pins.length+' 個預放點':hasEvent(m)?'條件出現':'無定位點'}</strong>${ic('arrowUp')}</button>`;
+function locationPanel(m,selected='all',selectedFloor){
+ const rows=m.zones.flatMap(z=>{
+  const sections=monsterFloors(m,z);
+  return (sections.length?sections:[null]).filter(s=>!selectedFloor||z!==selected||s?.key===selectedFloor).map(s=>{
+   const key=s?.key, pins=placementsForArea(m,z,key);
+   const labels=(m.encounters||[]).filter(e=>e.area===z&&(!key||e.floor===key)).map(e=>e.label);
+   const note=pins.find(p=>p.changeNote)?.changeNote;
+   const floors=key?[]:[...new Set(pins.map(p=>p.floor).filter(Boolean))];
+   if(floors.length)labels.unshift(floors.map(f=>floorName(z,f)+' '+pins.filter(p=>p.floor===f).length+' 點').join(' · '));
+   if(pins.some(p=>p.approximateArea))labels.push('野外概略分區');
+   if(pins.length&&m.locationNote&&!m.summonGuide)labels.push(m.locationNote);
+   if(note)labels.push(note);
+   if(!pins.length&&!labels.length)labels.push(m.summonGuide?.kind||'僅確認地區');
+   const name=[A.get(z).name,s?.name].filter(Boolean).join(' · ');
+   return `<button class="spawn-row ${selected===z?'active':''}" data-action="world-monster" data-id="${m.id}" data-area="${z}" data-floor="${key||''}">
+     <span><b>${esc(name)}</b>${labels.length?`<small>${esc(labels.join(' · '))}</small>`:''}</span>
+     <strong>${pins.length?pins.length+' 個預放點':hasEvent(m)?'條件出現':'無定位點'}</strong>${ic('arrowUp')}</button>`;
+  });
  }).join('');
  return rows?`<div class="spawn-list">${rows}</div>`:'';
 }
 function monsterMap(m){
  const count=m.placements.length;
  const sources=m.placements.map(p=>`${pinLabel(p)} · (${p.x}, ${p.y}) · war3map.j L${p.line}${p.changeNote?' · '+p.changeNote:''}${p.areaEvidence?' · '+p.areaEvidence:''}`);
- for(const e of m.encounters||[])sources.push(`${A.get(e.area).name} · ${e.label} · war3map.j ${e.evidence}`);
+ for(const e of m.encounters||[])sources.push(`${[A.get(e.area).name,floorName(e.area,e.floor),e.label].filter(Boolean).join(' · ')} · war3map.j ${e.evidence}`);
  return `<h2>${esc(m.name)} 的出沒地點</h2>
-  ${m.summonGuide?summonGuidePanel(m):m.locationNote?note(m.locationNote):''}
+  ${m.summonGuide?summonGuidePanel(m):m.locationNote&&!count?note(m.locationNote):''}
   ${count?`<p>共 ${count} 個預放點，分布在 ${new Set(m.placements.map(p=>p.area)).size} 個地區。圓點為開局位置，野外地區邊界為概略範圍。</p>
     <div class="detail-mini-map"><div class="map-surface">${mapMarkup([m],false,'all')}</div></div>`:
     `<p>${!m.zones.length?esc(m.locationLabelOverride||m.locationStatus||'出沒地區待確認').replace(/。?$/,'。'):''}沒有已標示的預放點。${hasEvent(m)?'活動、召喚與副本出怪另列。':''}</p>`}
@@ -670,46 +738,67 @@ function monsterMap(m){
   ${!m.summonGuide&&m.dynamicSpawnSources?.length&&!m.encounters?.length?`<div class="dynamic-source-list">${m.dynamicSpawnSources.map(x=>`<span>${ic('spark')} ${esc(x.summary)} <small>war3map.j L${x.line}</small></span>`).join('')}</div>`:''}
   ${sources.length?`<details class="source-block"><summary>查看座標與來源行號</summary><pre>${esc(sources.join('\n'))}</pre></details>`:''}`;
 }
-function areaDirectory(){const selected=A.get(world.area);const lv=a=>a.levelRange?`魔物 Lv.${num(a.levelRange[0])}–${num(a.levelRange[1])}`:'尚無已定位魔物';return `<section class="area-directory atlas-index"><div class="section-head"><div><h2>地區索引</h2><p>按本版的預放座標、傳送路線與出怪條件整理。野外區名僅供定位，交界處請對照圓點。</p></div><span class="tiny-label">${D.areas.length} 個地區</span></div><div class="region-index-shell"><nav class="region-index-list" aria-label="地區索引">${D.areas.map((a,n)=>{const ms=(a.visibleMonsters||[]).map(id=>M.get(id)).filter(m=>m&&!m.catalogHidden);const counts=a.gradeCounts||{};return `<button class="region-index-row ${world.area===a.id?'active':''}" data-action="map-area" data-id="${a.id}"><span class="region-index-no">${String(n+1).padStart(2,'0')}</span><span class="region-index-copy"><b>${esc(a.name)}</b><small><strong>${esc(lv(a))}</strong> · ${`${num(a.count)} 個預放點 · ${ms.length} 種魔物`}</small></span><span class="region-index-grades"><i class="grade-dot grade-normal"></i>${counts['一般']||0}<i class="grade-dot grade-boss"></i>${counts['BOSS']||0}<i class="grade-dot grade-mvp"></i>${counts['MVP']||0}</span>${ic('arrowUp')}</button>`;}).join('')}</nav><aside class="region-index-focus">${selected?`<div class="eyebrow">已選地區</div><h3>${esc(selected.name)}</h3><div class="region-level-range">${esc(lv(selected))}</div><p>${esc(selected.regionSource||'依地圖邊界與預放座標整理。')}</p>${areaSubregions(selected,world.monster)}<button class="text-link" data-action="world-reset">顯示全部地區 ${ic('reset')}</button>`:`<div class="eyebrow">地區與練功等級</div><h3>先選一個地區。</h3><p>選取後會高亮區域並列出魔物；一般、BOSS、MVP 以不同顏色顯示。</p><div class="region-index-legend"><span><i class="grade-dot grade-normal"></i>一般</span><span><i class="grade-dot grade-boss"></i>BOSS</span><span><i class="grade-dot grade-mvp"></i>MVP</span></div>`}</aside></div></section>`;}
+function areaDirectory(){const selected=A.get(world.area),floor=floorFor(world.area,world.floor);const lv=a=>a.levelRange?`魔物 Lv.${num(a.levelRange[0])}–${num(a.levelRange[1])}`:'尚無已定位魔物';return `<section class="area-directory atlas-index"><div class="section-head"><div><h2>地區索引</h2><p>按本版的預放座標、傳送路線與出怪條件整理。野外區名僅供定位，交界處請對照圓點。</p></div><span class="tiny-label">${D.areas.length} 個地區</span></div><div class="region-index-shell"><nav class="region-index-list" aria-label="地區索引">${D.areas.map((a,n)=>{const ms=(a.visibleMonsters||[]).map(id=>M.get(id)).filter(m=>m&&!m.catalogHidden);const counts=a.gradeCounts||{};return `<button class="region-index-row ${world.area===a.id?'active':''}" data-action="map-area" data-id="${a.id}"><span class="region-index-no">${String(n+1).padStart(2,'0')}</span><span class="region-index-copy"><b>${esc(a.name)}</b><small><strong>${esc(lv(a))}</strong> · ${`${num(a.count)} 個預放點 · ${ms.length} 種魔物`}</small></span><span class="region-index-grades"><i class="grade-dot grade-normal"></i>${counts['一般']||0}<i class="grade-dot grade-boss"></i>${counts['BOSS']||0}<i class="grade-dot grade-mvp"></i>${counts['MVP']||0}</span>${ic('arrowUp')}</button>`;}).join('')}</nav><aside class="region-index-focus">${selected?`<div class="eyebrow">已選地區</div><h3>${esc([selected.name,floor?.name].filter(Boolean).join(' · '))}</h3><div class="region-level-range">${floor?floor.monsters.length+' 種魔物':esc(lv(selected))}</div>${floor?'':`<p>${esc(selected.regionSource||'依地圖邊界與預放座標整理。')}</p>`}${areaSubregions(selected,world.monster)}<button class="text-link" data-action="world-reset">顯示全部地區 ${ic('reset')}</button>`:`<div class="eyebrow">地區與練功等級</div><h3>先選一個地區。</h3><p>選取後會高亮區域並列出魔物；一般、BOSS、MVP 以不同顏色顯示。</p><div class="region-index-legend"><span><i class="grade-dot grade-normal"></i>一般</span><span><i class="grade-dot grade-boss"></i>BOSS</span><span><i class="grade-dot grade-mvp"></i>MVP</span></div>`}</aside></div></section>`;}
 function gradeClass(m){return m.grade==='MVP'?'mvp':m.grade==='BOSS'?'boss':'normal';}
 function regionOverlay(){const areas=world.area==='all'?D.areas:[A.get(world.area)].filter(Boolean);const polys=areas.flatMap(a=>(a.mapRegions||[]).map(r=>`<polygon class="region-shape ${world.area===a.id?'active':''}" points="${r.points.map(p=>p.join(',')).join(' ')}" data-action="map-region" data-id="${a.id}"><title>${esc(a.name)} · ${r.placements} 個預放點</title></polygon>`));const labels=areas.flatMap(a=>(a.mapRegions||[]).filter(r=>r.primary).map(r=>`<button class="region-label ${world.area===a.id?'active':''}" style="left:${r.center[0]}%;top:${r.center[1]}%" data-action="map-region" data-id="${a.id}">${esc(a.name)}</button>`));return `<svg class="region-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">${polys.join('')}</svg>${labels.join('')}`;}
 function shopPositionLabel(p,n){return `${p.areaName||'地圖位置 '+(n+1)} · (${num(p.x)}, ${num(p.y)})`;}
 function shopMapMarkup(shop,interactive=true){if(!shop||!shop.positions?.length)return '';return shop.positions.map((p,n)=>`<button class="map-shop-point" style="left:${p.map[0]}%;top:${p.map[1]}%" data-action="${interactive?'shop-point':'none'}" data-unit="${shop.unit}" data-index="${n}" title="${esc(shop.name)} · ${esc(shopPositionLabel(p,n))}" aria-label="${esc(shop.name)} ${esc(shopPositionLabel(p,n))}" ${interactive?'':'tabindex="-1"'}>${ic('bag')}</button>`).join('');}
 function worldForShop(unit){const shop=SHOP.get(unit);if(!shop)return;const namedAreas=[...new Set((shop.positions||[]).map(p=>p.area).filter(Boolean))];world={area:namedAreas.length===1?namedAreas[0]:'all',monster:'all',shop:unit,cell:null,zoom:1};detailTab='overview';closeDetail(false);if(route==='world')render();go('world');}
-function mapMarkup(monsters,interactive=true,areaId='all'){const regionAreas=areaId==='all'?[]:[A.get(areaId)].filter(Boolean);const regions=regionAreas.flatMap(a=>(a.mapRegions||[]).map(r=>({a,r})));return `<img class="map-image" src="${D.assets.worldmap}" alt="Ro-Online 7.0c08 地圖地形縮圖"><svg class="map-regions" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="目前選取地區">${regions.map(({a,r})=>`<polygon class="region-shape active" points="${r.points.map(p=>p.join(',')).join(' ')}" ${interactive?`data-action="map-area" data-id="${a.id}"`:''}><title>${esc(a.name)} · ${r.placements} 個靜態預放點</title></polygon>`).join('')}${regionAreas.map(a=>{const r=(a.mapRegions||[]).find(x=>x.primary)||(a.mapRegions||[])[0];return r?`<text class="region-label active" x="${r.center[0]}" y="${r.center[1]}">${esc(a.name)}</text>`:'';}).join('')}</svg>${monsters.flatMap(m=>placementsForArea(m,areaId).map((p,n)=>`<button class="map-point ${pointGrade(m)} ${monsters.length===1?'selected':''}" style="left:${p.map[0]}%;top:${p.map[1]}%" data-action="${interactive?'map-point':'none'}" data-id="${m.id}" data-index="${n}" data-placement="${m.placements.indexOf(p)}" title="${esc(m.name)} · ${esc(pinLabel(p))} · (${p.x}, ${p.y})" aria-label="${esc(m.name)} · ${esc(areaName(p))} (${p.x}, ${p.y})" ${interactive?'':'tabindex="-1"'}></button>`)).join('')}${interactive?shopMapMarkup(SHOP.get(world.shop),true):''}`;}
+function mapMarkup(monsters,interactive=true,areaId='all'){
+ const a=A.get(areaId),floor=interactive?world.floor:null;
+ const regions=(a?.mapRegions||[]).filter(r=>!floor||r.floor===floor);
+ const polygons=regions.map(r=>{
+  const name=[a.name,floorName(areaId,r.floor)].filter(Boolean).join(' · ');
+  const action=r.floor&&!workspace.enabled?`data-action="world-floor" data-value="${r.floor}"`:`data-action="map-area" data-id="${areaId}"`;
+  return `<polygon class="region-shape active" points="${r.points.map(p=>p.join(',')).join(' ')}" ${interactive?action:''}><title>${esc(name)} · ${r.placements} 個靜態預放點</title></polygon>`;
+ });
+ const labels=regions.filter(r=>r.primary||r.floor).map(r=>{
+  const ys=r.points.map(p=>p[1]),top=Math.min(...ys);
+  const y=r.floor?(top<4?Math.max(...ys)+1.8:top-1.6):r.center[1];
+  return `<text class="region-label active${r.floor?' floor-label':''}" x="${r.center[0]}" y="${y}">${esc(floorName(areaId,r.floor)||a.name)}</text>`;
+ });
+ const points=monsters.flatMap(m=>placementsForArea(m,areaId,floor).map((p,n)=>{
+  const title=esc(`${m.name} · ${pinLabel(p)} · (${p.x}, ${p.y})`);
+  return `<button class="map-point ${pointGrade(m)} ${monsters.length===1?'selected':''}" style="left:${p.map[0]}%;top:${p.map[1]}%" data-action="${interactive?'map-point':'none'}" data-id="${m.id}" data-index="${n}" data-placement="${m.placements.indexOf(p)}" title="${title}" aria-label="${title}" ${interactive?'':'tabindex="-1"'}></button>`;
+ }));
+ return `<img class="map-image" src="${D.assets.worldmap}" alt="Ro-Online 7.0c08 地圖地形縮圖"><svg class="map-regions" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="目前選取地區">${polygons.join('')}${labels.join('')}</svg>${points.join('')}${interactive?shopMapMarkup(SHOP.get(world.shop),true):''}`;
+}
+
 function hiddenEncounterSection(){const list=visibleMonsters.filter(m=>m.hiddenEncounter&&(m.grade==='MVP'||m.grade==='BOSS')).sort((a,b)=>(a.level??Infinity)-(b.level??Infinity));return `<section class="hidden-encounters"><div class="section-head"><div><h2>隱藏 MVP / BOSS <span>How to find them.</span></h2><p>沒有一般預放點的條件魔物，依 war3map.j 觸發條件整理出現方式與是否會復活。</p></div><span class="tiny-label">${list.length} HIDDEN ENCOUNTERS</span></div><div class="hidden-grid">${list.map(m=>`<article class="hidden-card">${goBtn('m',m.id,`${getPic(m)?`<img src="${getPic(m)}" alt="">`:ic('monster')}<span><small>${esc(m.summonGuide?.kind||'條件出現')} · ${esc(m.grade)} · ${esc(m.respawn?.label||'復活規則待確認')}</small><b>${esc(m.name)}</b><em>${esc(m.summonGuide?.summary||'無靜態預放點')}</em></span>${ic('arrowUp')}`)}</article>`).join('')}</div></section>`;}
 function renderWorld(){
  if(workspace.enabled)return renderWorldWorkspace();
  const pool=worldPool(),current=M.get(world.monster),area=A.get(world.area),shop=SHOP.get(world.shop);
- const mapped=pool.filter(m=>placementsForArea(m,world.area).length);
- const points=pool.reduce((n,m)=>n+placementsForArea(m,world.area).length,0);
- const title=shop?.name||(current?displayMonster(current):area?.name||'全部地區');
+ const floor=floorFor(world.area,world.floor);
+ const areaTitle=[area?.name,floor?.name].filter(Boolean).join(' · ');
+ const mapped=pool.filter(m=>placementsForArea(m,world.area,world.floor).length);
+ const points=pool.reduce((n,m)=>n+placementsForArea(m,world.area,world.floor).length,0);
+ const title=shop?.name||(current?displayMonster(current):areaTitle||'全部地區');
  const count=shop?shop.positions.length+' 個 NPC 位置':`${num(points)} 個預放點 · ${pool.length} 種魔物`;
- const summary=current?`${area?.name||'所有地區'} · ${num(points)} 個預放點`:
+ const summary=current?`${areaTitle||'所有地區'} · ${num(points)} 個預放點`:
   `${mapped.length} 種有預放點，${pool.length-mapped.length} 種僅有地區或條件紀錄。`;
  const options=visibleMonsters.filter(m=>m.zones.length).sort((a,b)=>a.level-b.level);
  const row=m=>`<button class="world-monster" data-action="entity" data-type="m" data-id="${m.id}" data-tab="map"><span class="world-thumb">${getPic(m)?`<img src="${getPic(m)}" alt="" loading="lazy">`:ic('monster')}</span><span><b>${esc(displayMonster(m))}</b><small><i class="grade-dot ${pointGrade(m)}"></i> Lv. ${num(m.level)} · ${m.placements.length?m.placements.length+' 個預放點':esc(appearance(m))}</small></span>${ic('arrowUp')}</button>`;
  const side=shop?`<div class="world-shop-detail">${shop.positions.map((p,n)=>`<div class="world-shop-location">${ic('pin')}<span><b>${esc(p.areaName||'地圖位置 '+(n+1))}</b><small>(${num(p.x)}, ${num(p.y)}) · war3map.j L${num(p.line)}</small></span></div>`).join('')}<div class="world-shop-items"><small>販售物品</small>${shop.items.map(id=>goBtn('i',id,esc(named(id)),'chip')).join('')}</div></div>`:
-  current?`<div class="world-selection">${locationPanel(current,world.area)}
+  current?`<div class="world-selection">${locationPanel(current,world.area,world.floor)}
    ${area&&current.zones.length>1?`<button class="text-link" data-action="world-monster" data-id="${current.id}">顯示這隻魔物的所有地區 ${ic('reset')}</button>`:''}
    ${goBtn('m',current.id,'查看出沒方式與來源 '+ic('arrowUp'),'btn','data-tab="map"')}</div>`:
   area?`<div class="world-area-detail">${areaSubregions(area)}</div>`:
   `<div class="world-monsters">${pool.map(row).join('')}</div>`;
  return intro('世界地圖','','可依地區或魔物篩選，複製網址即可分享目前的分布。圓點代表開局預放位置，條件出怪另列。','地區 / 分布查詢')+`
- <div class="filter-panel"><div class="filter-top">
+ <div class="filter-panel world-filters"><div class="filter-top">
   ${select('worldArea',[['all','所有地區'],...D.areas.map(a=>[a.id,a.name])],world.area,'地區')}
   ${select('worldMonster',[['all','全部魔物（有地區紀錄）'],...options.map(m=>[m.id,`${displayMonster(m)} · Lv.${m.level??'—'}`])],world.monster,'指定魔物')}
   <span class="filter-count">${count}</span><button class="text-link" data-action="world-reset">${ic('reset')} 重設地圖</button>
- </div></div>
+ </div>${floorSelector(area)}</div>
  <div class="world-layout"><section class="world-map-panel">
   <div class="world-toolbar"><h2>${ic('map')} RO-ONLINE · 7.0c08</h2>
    <button data-action="zoom" data-step="-0.5" aria-label="縮小地圖" ${world.zoom<=1?'disabled':''}>${ic('minus')}</button>
    <span class="zoom-value">${Math.round(world.zoom*100)}%</span>
    <button data-action="zoom" data-step="0.5" aria-label="放大地圖" ${world.zoom>=3?'disabled':''}>${ic('plus')}</button>
   </div>
-  <div class="map-viewport" id="world-map"><div class="map-surface" style="width:${world.zoom*100}%">${mapMarkup(pool,true,world.area)}</div></div>
+  <div class="map-viewport" id="world-map"><div class="map-surface${floor&&world.zoom>=2?' focus-room':''}" style="width:${world.zoom*100}%">${mapMarkup(pool,true,world.area)}</div></div>
   <div class="map-caption"><b><i class="legend-dot grade-normal"></i> 一般魔物</b><b><i class="legend-dot grade-boss"></i> BOSS</b><b><i class="legend-dot grade-mvp"></i> MVP</b>${shop?`<b class="shop-legend">${ic('bag')} ${esc(shop.name)}</b>`:''}</div>
-  <p class="map-help">${world.zoom>1?'可滑動檢視放大後的地圖。 ':''}${!points&&!shop?'這個篩選結果沒有預放點。':''}${area?esc(area.regionSource||''):''} 圖上輪廓為概略範圍，點選圓點查看詳細出沒資訊。</p>
+  <p class="map-help">${world.zoom>1?'可滑動檢視放大後的地圖。 ':''}${!points&&!shop?'這個篩選結果沒有預放點。':''}${area?esc(floor?.source||area.regionSource||''):''} 圖上輪廓為概略範圍，點選圓點查看詳細出沒資訊。</p>
  </section><aside class="world-side">
   <div class="zone-summary"><div class="eyebrow">地區分布</div><h2>${esc(title)}</h2><p>${esc(shop?count:summary)}</p></div>${side}
  </aside></div>${areaDirectory()}${!current&&!area&&!shop?hiddenEncounterSection():''}`;
@@ -864,19 +953,22 @@ function renderWorldWorkspace(){
  return `<div class="workspace-heading">${intro('魔物點位校正工作台','','點選預放魔物，自動帶入名稱與原始座標；只要填寫正確地區。','WORLD MAP / WORKSPACE')}<a class="btn" href="#world">離開工作台 ${ic('arrowUp')}</a></div><div class="workspace-notice">${ic('info')}這是校正草稿，不會直接更改網站資料或遊戲中的魔物位置。</div><div class="filter-panel"><div class="filter-top">${select('worldArea',[['all','所有地區'],...D.areas.map(a=>[a.id,a.name])],world.area,'地區')}${select('worldMonster',[['all','所有預放魔物'],...visibleMonsters.filter(m=>m.placements.length).sort((a,b)=>(a.level??Infinity)-(b.level??Infinity)).map(m=>[m.id,`${m.name} · Lv.${m.level??'—'}`])],world.monster,'指定魔物')}<span class="filter-count">${num(points)} 個預放點位</span><button class="text-link" data-action="world-reset">${ic('reset')} 重設地圖篩選</button></div></div><div class="world-layout workspace-layout"><section class="world-map-panel"><div class="world-toolbar"><h2>${ic('map')} 點選圓點加入清單</h2><button data-action="zoom" data-step="-0.5" aria-label="縮小地圖" ${world.zoom<=1?'disabled':''}>${ic('minus')}</button><span class="zoom-value">${Math.round(world.zoom*100)}%</span><button data-action="zoom" data-step="0.5" aria-label="放大地圖" ${world.zoom>=3?'disabled':''}>${ic('plus')}</button></div><div class="map-viewport" id="world-map"><div class="map-surface" style="width:${world.zoom*100}%">${mapMarkup(pool,true,world.area)}</div></div><div class="map-caption"><b><i class="legend-dot grade-normal"></i> 一般</b><b><i class="legend-dot grade-boss"></i> BOSS</b><b><i class="legend-dot grade-mvp"></i> MVP</b><b class="workspace-legend"><i></i> 已加入清單</b></div><p class="map-help">可先點選十筆，再一起填寫地區。重複點選只會定位到原有紀錄，不會新增重複筆。<br>密集或重疊的圓點，可先用「指定魔物」篩選，再放大地圖選取。</p></section>${workspacePanel()}</div>`;
 }
 
-function render(){syncWorldQuery();nav();const pages={monsters:renderMonsters,items:()=>renderItems('items'),cards:()=>renderItems('cards'),sockets:()=>renderItems('sockets'),craft:renderCraft,sets:renderSets,world:renderWorld,saved:renderSaved,plan:renderPlan,about:renderAbout};main.innerHTML=pages[route]();hydrate();renderCompareBar();setupInfiniteScroll();if(workspace.enabled&&route==='world')workspaceRefresh();}
+function render(){syncWorldQuery();nav();const pages={monsters:renderMonsters,items:()=>renderItems('items'),cards:()=>renderItems('cards'),sockets:()=>renderItems('sockets'),craft:renderCraft,sets:renderSets,world:renderWorld,saved:renderSaved,plan:renderPlan,about:renderAbout};main.innerHTML=pages[route]();hydrate();centerFloor();renderCompareBar();setupInfiniteScroll();if(workspace.enabled&&route==='world')workspaceRefresh();}
 function go(r){if(!routes[r])r='monsters';closeMenu();if(location.hash==='#'+r){render();closeDetail(false);}else location.hash=r;}
 function openEntity(type,id,tab='overview'){const map=type==='m'?M:type==='s'?S:I;if(!map.has(id)){toast('此物件尚未收錄。');return;}searchDialog.close();compareDialog.close();detailTab=tab;dropMode='all';const hash=`${route}/${type}/${encodeURIComponent(id)}${workspace.enabled&&route==='world'?'?p=workspace':''}`;if(location.hash==='#'+hash){showDetail(type,id);}else location.hash=hash;}
 
 function readWorldQuery(params){
  const m=M.get(params.get('monster')),a=A.get(params.get('area'));
  const monster=m&&!m.catalogHidden&&m.zones.length?m.id:'all';
- world={area:a&&(monster==='all'||m.zones.includes(a.id))?a.id:'all',monster,shop:null,cell:null,zoom:1};
+ const area=a&&(monster==='all'||m.zones.includes(a.id))?a.id:'all';
+ const floor=floorFor(area,params.get('floor'),monster)?.key;
+ world={area,monster,floor,shop:null,cell:null,zoom:floor?3:1};
 }
 function syncWorldQuery(){
  if(route!=='world'||workspace.enabled||world.shop||location.hash.split('?')[0]!=='#world')return;
  const q=new URLSearchParams();
  if(world.area!=='all')q.set('area',world.area);
+ if(world.floor)q.set('floor',world.floor);
  if(world.monster!=='all')q.set('monster',world.monster);
  const hash='#world'+(q.toString()?'?'+q:'');
  if(location.hash!==hash)history.replaceState(history.state,'',hash);
@@ -941,11 +1033,12 @@ function setFilter(field,value){filters[route][field]=value;filters[route].limit
 function updatePlan(id,n){if(!R.has(id))return;plan[id]=Math.min(99,Math.max(1,Math.round(n)||1));saveStore();if(route==='plan')render();else nav();}
 function downloadJSON(object,name){const blob=new Blob([JSON.stringify(object,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('已建立匯出檔案。');}
 const notebook=()=>({format:'ROATLAS-notebook-v1',mapVersion:D.meta.mapVersion||D.meta.version,favorites:[...favorites],plan});
-function worldForMonster(id,areaId){
+function worldForMonster(id,areaId,key){
  const m=M.get(id);
  if(!m)return;
  const area=m.zones.includes(areaId)?areaId:m.zones.length===1?m.zones[0]:'all';
- world={area,monster:id,shop:null,cell:null,zoom:1};
+ const floor=floorFor(area,key,id)?.key;
+ world={area,monster:id,floor,shop:null,cell:null,zoom:floor?3:1};
  detailTab='overview';closeDetail(false);
  if(route==='world'&&!workspace.enabled){
   if(location.hash.includes('/'))history.replaceState(history.state,'','#world');
@@ -958,8 +1051,9 @@ function worldFilter(field,value){
  const area=field==='worldArea'?value:world.area;
  const m=M.get(selected);
  const compatible=!m||area==='all'||(workspace.enabled?placementsForArea(m,area).length:m.zones.includes(area));
- world={area:compatible||field==='worldArea'?area:'all',
-   monster:compatible||field==='worldMonster'?selected:'all',shop:null,cell:null,zoom:1};
+ const floor=field==='worldMonster'&&compatible?floorFor(area,world.floor,selected)?.key:undefined;
+ world={area:compatible||field==='worldArea'?area:'all',floor,
+   monster:compatible||field==='worldMonster'?selected:'all',shop:null,cell:null,zoom:floor?world.zoom:1};
  render();
 }
 function respawnMarkup(m){const r=m.respawn;if(!r)return '<span class="respawn-unknown">未解析到固定復活規則</span>';if(r.type==='none')return `<strong class="respawn-none">不會復活</strong>${r.note?`<br><small>${esc(r.note)}</small>`:''}`;if(r.normal!=null)return `<strong>${num(r.normal)} 秒</strong>${r.chill!=null?' / 休閒模式 '+num(r.chill)+' 秒':''}${r.note?`<br><small>${esc(r.note)}</small>`:''}`;return `${esc(r.label||'復活規則待確認')}${r.note?`<br><small>${esc(r.note)}</small>`:''}`;}
@@ -990,10 +1084,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
  case 'detail-tab':detailTab=value;dropMode='all';if(detailEntity){const pos=detail.scrollTop;showDetail(detailEntity.type,detailEntity.id);detail.scrollTop=pos;}break;
  case 'drop-mode':dropMode=value;if(detailEntity){const pos=detail.scrollTop;showDetail(detailEntity.type,detailEntity.id);detail.scrollTop=pos;}break;
  case 'source':{const el=$('#detail-source');if(el){el.innerHTML=`<details class="source-block" open><summary>war3map.j · L${esc(b.dataset.line)}</summary><pre>${esc(D.sources[b.dataset.line]||'這段來源未包含在精簡資料中。')}</pre></details>`;el.scrollIntoView({block:'nearest'});}break;}
- case 'world-monster':worldForMonster(id,b.dataset.area);break;
+ case 'world-monster':worldForMonster(id,b.dataset.area,b.dataset.floor);break;
+ case 'world-floor':chooseFloor(value);break;
  case 'shop-map':worldForShop(b.dataset.unit);break;
  case 'shop-point':break;
- case 'map-area':world.area=id;world.monster='all';world.shop=null;world.cell=null;render();break;
+ case 'map-area':world={area:id,monster:'all',shop:null,cell:null,zoom:1};render();break;
  case 'map-point':if(workspace.enabled&&b.closest('#world-map'))workspaceAdd(b);else openEntity('m',id,'map');break;
  case 'world-reset':world={area:'all',monster:'all',shop:null,cell:null,zoom:1};render();break;
  case 'zoom':{const old=$('#world-map'),w=old.clientWidth,h=old.clientHeight,cx=(old.scrollLeft+w/2)/(w*world.zoom),cy=(old.scrollTop+h/2)/(w*world.zoom);world.zoom=Math.min(3,Math.max(1,world.zoom+Number(b.dataset.step)));render();const next=$('#world-map');next.scrollLeft=cx*next.clientWidth*world.zoom-next.clientWidth/2;next.scrollTop=cy*next.clientWidth*world.zoom-next.clientHeight/2;break;}

@@ -40,6 +40,22 @@
 
   addArea(45,'普隆德拉南門外',box(58.1,33.2,68.5,43.8),'依南門（D00H）與伊斯魯德傳送點之間的野外估計。');
 
+  area(15).name='克雷斯特漢姆古城';
+
+  // These ten raw positions were suppressed when their distant forest/town
+  // tags were rejected. Match coordinates to this build, not old line numbers.
+  const minos=monsters.get('otau');
+  for (const [line,x,y] of [
+    [3699,10769.4,10242.9],[3911,10387.6,10504.7],[3912,10076.9,10558.8],
+    [3930,10068.9,9790],[3975,10951.4,10559.9],[4017,10963.4,9794.4],
+    [4018,10259.8,9955.3],[4052,10638.9,10508.8],[4071,10248.2,10235.8],[4072,10765.9,9968.4]
+  ]) {
+    const original=minos.supersededPlacementSources.find(p=>p.x===x && p.y===y);
+    if(!original)throw Error('Missing original Minorous position at L'+line);
+    minos.placements.push({x,y,line,map:[...original.map],kind:'預放座標',area:zone(20),
+      areaEvidence:'金字塔地下密室 · 南側傳送點 L41658、密室範圍 530'});
+  }
+
   // JASS source lines, never array indices or translated names. Overlapping outlines
   // are a visual aid, not a lookup table. Keep the previous area for audit.
   const pins = new Map();
@@ -78,18 +94,30 @@
     u005:[3917,4149,4150],ucs1:[4408],n002:[3998,4512],n01X:[3529,4274],
     n003:[4111,4497,4499],e005:[3916,3968,3988]},'夢羅克外圍與沙漠交界 · 野外分區參考');
 
+  move(18,{u00F:[3595]},'沙漠南端傳送門通往獨立房間 · L42266–42289、L55553–55641');
+  monsters.get('u00F').locationNote='從沙漠南端的傳送門進入獅鷲獸的房間。無限塔另有機會抽到牠。';
+
   // Trim old cross-map highlights. The original 40 area IDs and hand-drawn
   // polygons are retained in the baseline. Never derive a spawn from an outline.
   const regions = n => area(n).mapRegions;
   const omit = (n,id) => {area(n).mapRegions = regions(n).filter(r => r.id !== zone(n)+'-'+id);};
   const grave = regions(17).find(r => r.id === 'zone-17-r1');
-  regions(15).push(shape(15,'graveyard',grave.points));
+  const cemetery = regions(15).find(r=>r.id==='zone-15-r2');
+  area(15).mapRegions=[
+    shape(15,'outer',box(30,0,39.8,11.9),true),
+    shape(15,'church',grave.points),
+    shape(15,'graveyard',cemetery.points),
+    shape(15,'knights',box(29.7,89.2,39.3,100)),
+    shape(15,'prison',box(19.17,89.57,28.9,100))
+  ];
   omit(17,'r1');
   omit(17,'r3');
   regions(17)[0].primary = true;
   omit(24,'r3');
-  omit(15,'r3');
-  regions(15).push(shape(15,'north',box(30,0,39.8,11.9)));
+  const gryphon=shape(18,'gryphon',regions(24).find(r=>r.id==='zone-24-r2').points);
+  gryphon.monsters=['u00F'];
+  regions(18).push(gryphon);
+  omit(24,'r2');
   regions(5).push(shape(5,'maze-west',box(80.2,.3,84.7,5.5)),shape(5,'maze-east',box(85.2,.3,89.7,5.5)));
   regions(22).push(shape(22,'bow',box(.4,27,2.1,29.7)));
   regions(22).push(shape(22,'cabin',box(14.5,31.7,18.2,35.5)));
@@ -109,7 +137,25 @@
   omit(5,'r8'); // Old forest spillover covered the mine and two towns.
   area(29).mapRegions=[shape(29,'island',box(68.7,43.7,83.2,58.8),true)];
   area(18).regionSource='沙漠與夢羅克野外相連。參考法老王、皮里恩和艾勒梅斯的活動範圍。';
-  area(15).regionSource='包含古城塔牆、墳場和相通的地下區域。';
+  area(15).regionSource='由古城外圍進入修道院，再從地下公墓分往騎士團或地下監獄。分區名稱參考台服地名，路線依本版地圖整理。';
+  area(20).regionSource='從夢羅克進入 F1。四角通往 F2，南側入口通往 B1。';
+
+  // Keys are stable URL parameters. Section names follow the actual rooms
+  // reachable through this map's portals, not the entire PC dungeon tree.
+  function floor(n,key,name,regionId,source) {
+    const a=area(n), r=regions(n).find(r=>r.id===a.id+'-'+regionId);
+    r.floor=key;
+    (a.floors??=[]).push({key,name,source});
+    r.primary=a.floors.length===1;
+  }
+  floor(20,'F1','F1','r2','夢羅克入口。四角的傳送點通往 F2，南側通往 B1。');
+  floor(20,'F2','F2','r1','由 F1 四角進入，俄塞里斯與護衛在這一層。');
+  floor(20,'B1','B1','seal','由 F1 南側進入地下密室，狂暴米諾斯守在封印附近。');
+  floor(15,'outer','古城外圍','outer','穿過城牆，從修道院大門進入室內。');
+  floor(15,'church','修道院','church','連接古城外圍與地下公墓。破壞邪惡箱可召出瑞比歐。');
+  floor(15,'graveyard','地下公墓','graveyard','黑暗之王所在的墓地。東側通往騎士團，西側通往地下監獄。');
+  floor(15,'knights','騎士團','knights','從地下公墓東側進入，這裡有血腥騎士與深淵騎士。');
+  floor(15,'prison','地下監獄','prison','從地下公墓西側進入，可找到腐屍戰俘與艾斯恩魔女。');
   area(28).regionSource='伊斯魯德島的城鎮範圍。往西的野外請看普隆德拉南門外。';
   area(17).regionSource='地下密穴與吉芬野外分開統計。部分魔物會在遊戲開始 180 秒後轉換。';
   area(38).regionSource='同一種魔物可出現在不同樓層。清單依生成規則分組，總數按魔物編號去重。';
@@ -119,11 +165,11 @@
   const random = 'n00B n01Q e008 h00U nfbr u002 u000 n00E n02S n02T n02H e00A otau hgyr hkni';
   const bosses = 'hdhw n027 n00H o00R ndqn nlps uktg ngnw u00F ngir ufro nsll ncat hphx';
   const groups = new Map();
-  function encounter(n, ids, label, evidence) {
+  function encounter(n, ids, label, evidence, floor) {
     const members = ids.split(' ');
     for (const id of members) {
       const m = monsters.get(id);
-      (m.encounters ??= []).push({area:zone(n),label,evidence});
+      (m.encounters ??= []).push({area:zone(n),label,evidence,floor});
     }
     if (!groups.has(n)) groups.set(n,[]);
     groups.get(n).push({name:label,displayName:label,monsters:members,source:'war3map.j '+evidence});
@@ -142,15 +188,21 @@
   encounter(21,'Udth','鐘塔召喚，之後隨階段轉場','L63360–63390、L70756');
   encounter(29,'OKP1','限時事件 · 四個範圍隨機擇一','L36038–36075');
   encounter(19,'nbda','限時事件','L36491–36492');
-  encounter(25,'uskm','限時事件','L36347–36348');
   encounter(14,'uskm','2F 限時事件','L36380–36381');
   encounter(17,'ugar','180 秒後由吸血蝙蝠轉換','L35723–35758、L35778');
   encounter(17,'h01J','180 秒後由毒蘑菇轉換','L35730–35763、L35778');
   encounter(17,'e009','180 秒後由波波利轉換','L35737–35768、L35778');
   encounter(27,'n02S','冰暴騎士事件','L60101–60131');
-  encounter(20,'e00A','夢魘古埃及王召喚','L59041');
-  encounter(20,'otau','金字塔密室重生','L54416、L54728–54758');
-  encounter(20,'o00F','劇情事件','L36455–36456');
+  encounter(15,'nsqa','三道劍印守印者','L49235–49252、L49318–49322','outer');
+  encounter(15,'Harf','三道劍印解封','L49235–49252、L49364–49366','outer');
+  encounter(15,'ncat','破壞邪惡箱後出現','L57814、L72367','church');
+  encounter(15,'unec','黑暗之王以 A02D 召喚','L3861（召喚者）','graveyard');
+  encounter(20,'e00A','夢魘古埃及王召喚','L59041、L59347','F1');
+  encounter(20,'otau','密室重生','L54416、L54728–54758','B1');
+  encounter(20,'o00F','MVP 劇情事件','L36455–36456','F1');
+  encounter(20,'Ucrl','MVP 劇情模式 60 分鐘事件','L36444–36446','F1');
+  encounter(20,'Ucrl','一般模式解封或休閒模式定時出現','L8091、L59591–59592','B1');
+  encounter(20,'UNMR','強化神器解封','L59435','F1');
   encounter(33,'o00F','夢羅克周圍限時事件','L36473–36481');
   encounter(18,'Uwar','遊戲開始 360 秒後現身','L35800–35802、L54390–54392');
   // The quest names 妙勒尼山脈, while its sealed unit is inside the kobold room.
@@ -175,6 +227,12 @@
     if(n===2)return x<10?'洞窟':x<20?'西區':'東區';
     if(n===8||n===23)return x<29.5?'F1':'F2';
     if(n===14)return x<19?'F1':'F2';
+    if(n===15){
+      if(p.y>0)return 'outer';
+      if(p.y < -15000)return p.x < -4608?'prison':'knights';
+      return p.x < -4608?'church':'graveyard';
+    }
+    if(n===20)return p.x>0?'B1':p.x < -9000?'F2':'F1';
     if(n===22)return x>13&&y<31?'F2':'F1';
     return '';
   }
@@ -242,7 +300,10 @@
     a.gradeCounts = {};
     for (const m of visible) a.gradeCounts[m.grade]=(a.gradeCounts[m.grade]||0)+1;
     a.count = placements.length;
-    for (const r of a.mapRegions) r.placements=placements.filter(p=>inside(p.map,r.points)).length;
+    for (const r of a.mapRegions) {
+      r.placements=placements.filter(p=>inside(p.map,r.points)).length;
+      if(r.monsters)r.monsters=r.monsters.filter(id=>a.visibleMonsters.includes(id));
+    }
     const points = placements.length ? placements.map(p=>p.map) : a.mapRegions.flatMap(r=>r.points);
     if (points.length) {
       const xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
@@ -252,6 +313,16 @@
     }
     const levels=visible.map(m=>m.level).filter(Number.isFinite);
     a.levelRange = levels.length ? [Math.min(...levels),Math.max(...levels)] : null;
+    if(a.floors){
+      a.subregions=a.floors.map(({key,name,source})=>{
+        const ids=visible.filter(m=>m.placements.some(p=>p.area===a.id&&p.floor===key)||
+          m.encounters?.some(e=>e.area===a.id&&e.floor===key)).map(m=>m.id);
+        const r=a.mapRegions.find(r=>r.floor===key);
+        r.monsters=ids;
+        return {key,name,source,monsters:ids,monsterNames:ids.map(id=>monsters.get(id).name)};
+      });
+      continue;
+    }
     const sections = [38,41,42].includes(n) ? groups.get(n) : (a.subregions||[]).filter(s=>s.name!=='其他出沒');
     a.subregions = sections.map(s=>{
       const ids = [...new Set([...s.monsters,...(supplement[a.id]?.[s.name]||[])])].filter(id=>a.visibleMonsters.includes(id));
@@ -263,4 +334,7 @@
       if (rest.length) a.subregions.push({name:'其他出沒',monsters:rest.map(m=>m.id),monsterNames:rest.map(m=>m.name)});
     }
   }
+  // Leave the original data bundle and the remaining area's IDs intact.
+  const retired=new Set([zone(35),zone(36),zone(37)]);
+  d.areas=d.areas.filter(a=>!retired.has(a.id)||a.monsters.length);
 })();
