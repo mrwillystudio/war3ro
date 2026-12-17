@@ -27,7 +27,7 @@ target=repo/'atlas-data/update-70c08.js';target.write_text(code)
 h=hashlib.sha256(code.encode()).hexdigest()
 p=repo/'index.html';html=p.read_text()
 html=re.sub(r'<script src="\./atlas-data/update-70c08\.js(?:\?[^"]*)?"></script>','',html)
-marker='<script>/* RO ATLAS · v68'
+marker='<script src="./atlas-data/locations-70c08.js'
 assert html.count(marker)==1
 html=html.replace(marker,f'<script src="./atlas-data/update-70c08.js?v={h[:12]}"></script>'+marker)
 p.write_text(html)
