@@ -1,3 +1,28 @@
+# D02 class gallery
+
+Each of the 37 class IDs has an independent full-body render. H00Q also has the
+H0R1 mounted form from ARD1. H00W and H011 share a base model and get their own
+weapons. The default team color is player slot 1 (red). The display is static,
+with no particle simulation. Other equipment and guild colors can differ in game.
+
+Run from the repository root. Build the rasterizer as below first. On Windows
+use an x64 Visual Studio developer prompt with the Windows SDK available. Run
+`cl /O2 /std:c11 /LD raster_rgba.c /link /OUT:raster_rgba.so /EXPORT:draw_rgba`
+inside the preview tools directory. Keep compiler output out of source control.
+
+```sh
+python -X utf8 tools/data-refresh/preview/render_jobs.py --work ../job-work --map D02.w3x --native ../game
+python -X utf8 tools/data-refresh/preview/package_jobs.py --write-from ../job-work
+python -X utf8 tools/data-refresh/preview/package_jobs.py
+```
+
+Supply the audited editing map and local game folder with War3Patch.mpq,
+War3x.mpq and war3.mpq. Use a dedicated work folder outside the checkout.
+Inspect all poses before publishing and set the loader version in index.html
+to the SHA-256 prefix printed by the packager. Only the final WebP files,
+loader, manifest and build tools belong in this repository. The last command
+validates the checked-in models without needing any game archives.
+
 # Reproducing the 7.0c08 model previews
 
 These tools sample the map's actual classic MDX models and BLP textures. They

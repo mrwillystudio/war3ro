@@ -37,6 +37,22 @@ module.exports=async function checkD02(w,route,checks){
   checks.push('D02 jobs, abilities, icons, ingredients, party drops, conditional rates and shops');
   await route('#jobs');
   assert.equal(d.querySelectorAll('.job-card').length,37);
+  const urls=new Set();
+  for(const j of db.jobs){
+    const img=q('.job-card[data-job="'+j.id+'"] img.job-model');
+    assert(img&&img.getAttribute('src')===j.model&&j.model.includes('/jobs/'+j.id+'-'),j.id);
+    urls.add(j.model);
+  }
+  assert.equal(urls.size,37);
+  q('.job-card[data-job="H00Q"] .job-preview').click();
+  assert(q('#job-viewer[open]'));
+  q('#model-variant .job-ride').click();
+  assert(q('#model-canvas img').src.includes('/H0R1-'));
+  q('#job-viewer [data-value="1"]').click();
+  assert(q('#model-canvas img').src.includes('/E004-'));
+  q('#job-viewer [data-action="job-viewer-close"]').click();
+  assert(!q('#job-viewer[open]'));
+  checks.push('Unique class previews, wolf rider and linked gallery');
   q('[data-action="job-filter"][data-value="隱藏分支"]').click();
   assert.equal(d.querySelectorAll('.job-card').length,17);
   await route('#jobs/j/HRK1');

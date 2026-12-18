@@ -1,0 +1,2743 @@
+{
+  "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+  "teamColorSource": {
+    "slot": 0,
+    "playerColorLine": 97975,
+    "guildOverrideLine": 47984
+  },
+  "form": {
+    "H0R1": {
+      "job": "H00Q",
+      "ability": "ARD1",
+      "field": "Emeu:1:0"
+    }
+  },
+  "renders": {
+    "H001": {
+      "id": "H001",
+      "model": "war3mapImported\\HeroNovice.mdl",
+      "modelSha256": "28a51989a9ef4d90134387b9d5a8b3f0aa7568eeb82972fea7b264d4bd490916",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 3333,
+      "interval": [
+        3333,
+        6000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-NoviceWeapon.mdx",
+          "point": "right,hand",
+          "ability": "A0EI",
+          "modelSha256": "79018a8503ecf7fae2866364a829f49dd900ec84007186a98fc93750716d55d5",
+          "frame": 100,
+          "sequence": "Stand",
+          "geosets": 7,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 6,
+          "reason": "foot-level hero/team glow",
+          "zMin": 2.0331430435180664,
+          "zMax": 9.953442573547363
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heronovice.mdx": {
+          "archive": "D02",
+          "sha256": "28a51989a9ef4d90134387b9d5a8b3f0aa7568eeb82972fea7b264d4bd490916"
+        },
+        "war3mapimported/attachment-noviceweapon.mdx": {
+          "archive": "D02",
+          "sha256": "79018a8503ecf7fae2866364a829f49dd900ec84007186a98fc93750716d55d5"
+        },
+        "heronovicehead.blp": {
+          "archive": "D02",
+          "sha256": "4227b7e086ca88d9f586738552fffe4be79ff77803c55de9ce0fde1f67c89f49"
+        },
+        "heronovicecoth.blp": {
+          "archive": "D02",
+          "sha256": "3a86fc3d897be7e9d8d8742e79fc59608d6c4953d484cda769f1963fc640d63e"
+        },
+        "heronoviceface.blp": {
+          "archive": "D02",
+          "sha256": "84156263786f41220be90a9f7e21c5355ac504746944b296a774ac48727bcbec"
+        },
+        "heronovicehand.blp": {
+          "archive": "D02",
+          "sha256": "b67b43649ebdb80393844c8d1442a4c79b4eefdbdcc10f0f7f1394ac766c5388"
+        },
+        "heronovicefoot.blp": {
+          "archive": "D02",
+          "sha256": "778c74d0df3413446938e484973f8903effbaa0c23d8060a359164c967a74bbd"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/campaignorcaxe.blp": {
+          "archive": "war3.mpq",
+          "sha256": "1241634bb893a3a263df3843ca696b2f9f5ccded0b0c15a74ce7aa58e77010a6"
+        },
+        "textures/citystructures.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "5063ea00262c50d96dd9e5ef935195bd88cf2d3db4dd2ad90685c4bdb5463332"
+        },
+        "ui/glues/singleplayer/humancampaign3d/humancampaignswordhandlr.blp": {
+          "archive": "war3.mpq",
+          "sha256": "f2c89aa2d69e62e46f6266cab6224edee63c589a8246a9a2c114fdd1bb7fac04"
+        }
+      },
+      "alphaBounds": [
+        178,
+        39,
+        333,
+        473
+      ],
+      "previewSha256": "e9dea67e47a1f12c272d9c5b759426837d83b7261941fd992b05db99a75ce330"
+    },
+    "H004": {
+      "id": "H004",
+      "model": "units\\human\\Footman\\Footman.mdl",
+      "modelSha256": "7ee255776a6e757bd89766354df763201cd0519c488585b7c30151d5e313fc13",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand - 1",
+      "frame": 167,
+      "interval": [
+        167,
+        1667
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 6,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "units/human/footman/footman.mdx": {
+          "archive": "war3.mpq",
+          "sha256": "7ee255776a6e757bd89766354df763201cd0519c488585b7c30151d5e313fc13"
+        },
+        "textures/footman.blp": {
+          "archive": "war3.mpq",
+          "sha256": "c16f3231e5b7a8cfa8bda2f2f9d9d2020a6c505a2b5d1e210276fe2430b1337b"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/gutz.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c"
+        }
+      },
+      "alphaBounds": [
+        92,
+        39,
+        412,
+        473
+      ],
+      "previewSha256": "92281c15c03caa57396e8a145565e8c62efa7907f1791b4cd567abfe46f141af"
+    },
+    "H005": {
+      "id": "H005",
+      "model": "units\\human\\Priest\\Priest.mdl",
+      "modelSha256": "5d58a0f6bd9339934c6248ec3c05669968dcb3a0f2274fbc8ebe62142fc41db2",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 1500,
+      "interval": [
+        1500,
+        3000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 1,
+        "billboardNodes": 2,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "units/human/priest/priest.mdx": {
+          "archive": "war3.mpq",
+          "sha256": "5d58a0f6bd9339934c6248ec3c05669968dcb3a0f2274fbc8ebe62142fc41db2"
+        },
+        "textures/priest.blp": {
+          "archive": "war3.mpq",
+          "sha256": "dbeeb800b39064326f6b7c7f750d4e6838dd06086fef516cd166b20e12033b10"
+        },
+        "textures/yellow_star_dim.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "45d936c52a8e92240851fbfdb0f81444efdacf5656c0588115f93702575659ec"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/gutz.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c"
+        }
+      },
+      "alphaBounds": [
+        117,
+        39,
+        394,
+        473
+      ],
+      "previewSha256": "bc241ce53711fbd26ede377705e50789f6a4a263ef36504b65de5f3ca472ad3b"
+    },
+    "H000": {
+      "id": "H000",
+      "model": "units\\nightelf\\Archer\\Archer.mdl",
+      "modelSha256": "eb19fd6a2819d42550808824b418b5587365521e3a923ea728959b3b2c5d1358",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 167,
+      "interval": [
+        167,
+        1333
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 10,
+      "camera": {
+        "yaw": 10,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 1,
+        "billboardNodes": 2,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "units/nightelf/archer/archer.mdx": {
+          "archive": "war3.mpq",
+          "sha256": "eb19fd6a2819d42550808824b418b5587365521e3a923ea728959b3b2c5d1358"
+        },
+        "textures/ranger.blp": {
+          "archive": "war3.mpq",
+          "sha256": "a224dcdcabc1464cd3947a644b6579961aa7406f020e6ceb17dc692d05487a0a"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/star2_32.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "58becb3b4a758b2d0dbde44584f78d975b43979fc49ae176c6c2cc748858079f"
+        },
+        "textures/gutz.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c"
+        }
+      },
+      "alphaBounds": [
+        39,
+        44,
+        464,
+        468
+      ],
+      "previewSha256": "750aa640e73a8bb816090d10920f0d3341a2303170a0c988e55c7580dcb63066"
+    },
+    "H007": {
+      "id": "H007",
+      "model": "units\\creeps\\HumanMage\\HumanMage.mdl",
+      "modelSha256": "f06b2d2570b07dbdfc018b5c8dfb6f12a37e80e268a1e28addede0dd62392ac9",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 1500,
+      "interval": [
+        1500,
+        3000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 1,
+        "billboardNodes": 2,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "units/creeps/humanmage/humanmage.mdx": {
+          "archive": "War3x.mpq",
+          "sha256": "f06b2d2570b07dbdfc018b5c8dfb6f12a37e80e268a1e28addede0dd62392ac9"
+        },
+        "units/creeps/humanmage/humanmage.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "5be75a3fbf8fbddb5894aebb8427e938fc634d6ae4749bd5b89aaf9e0907ae59"
+        },
+        "textures/yellow_star_dim.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "45d936c52a8e92240851fbfdb0f81444efdacf5656c0588115f93702575659ec"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/gutz.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c"
+        }
+      },
+      "alphaBounds": [
+        119,
+        39,
+        393,
+        473
+      ],
+      "previewSha256": "c418b238c365e084bd05659e1d23a3be31a825c3ff75280a8aff5198bbcc0c32"
+    },
+    "H008": {
+      "id": "H008",
+      "model": "war3mapImported\\HeroGoblinsPeon.mdl",
+      "modelSha256": "aa602223dc9d33efaec53e2e5a3594b07554c4d443be0d07f220202e5ab0e6de",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 133,
+      "interval": [
+        133,
+        1633
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herogoblinspeon.mdx": {
+          "archive": "D02",
+          "sha256": "aa602223dc9d33efaec53e2e5a3594b07554c4d443be0d07f220202e5ab0e6de"
+        },
+        "textures/herotinker.blp": {
+          "archive": "War3Patch.mpq",
+          "sha256": "c8785ca4362dcb32fae06e9d4b9519462af65c9d63b8fa3a08256eea955bda56"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/peasant.blp": {
+          "archive": "war3.mpq",
+          "sha256": "6cee13dae12d54aebce1e9fef7c579d1e0ac66d258f10193dc4f26ce9ae4e376"
+        },
+        "pushcartapk.blp": {
+          "archive": "D02",
+          "sha256": "40f28571c56c79a0a6e941a0f82bd7714e01b5eabb4e90135a09b89a978934cc"
+        }
+      },
+      "alphaBounds": [
+        87,
+        38,
+        424,
+        473
+      ],
+      "previewSha256": "e993ce46dac76a2b3afe6ecb5b09dc41e6f1386db2558ddadda267f5d160e445"
+    },
+    "E000": {
+      "id": "E000",
+      "model": "units\\creeps\\Bandit\\Bandit.mdl",
+      "modelSha256": "ccee413fb17470dc06e7af0034e2b0b55ba474b9cd33358622e4eea11e80648d",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand - 1",
+      "frame": 167,
+      "interval": [
+        167,
+        1667
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 14,
+      "camera": {
+        "yaw": 14,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "units/creeps/bandit/bandit.mdx": {
+          "archive": "war3.mpq",
+          "sha256": "ccee413fb17470dc06e7af0034e2b0b55ba474b9cd33358622e4eea11e80648d"
+        },
+        "textures/bandit.blp": {
+          "archive": "war3.mpq",
+          "sha256": "d1b2999c75e4f93d9a9c1c717ede6af0286d27f5f32f7e21e5631bee7a79af02"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "textures/gutz.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c"
+        }
+      },
+      "alphaBounds": [
+        101,
+        38,
+        410,
+        473
+      ],
+      "previewSha256": "70847fe3de76d5f8e7f306e53ced5679486cf919548938bba3dd0825798b82a6"
+    },
+    "H00B": {
+      "id": "H00B",
+      "model": "war3mapImported\\HeroKnight.mdl",
+      "modelSha256": "7e97d0f7e1571ea201736a40dcc0d15efae9b86205a9f60a47d3b139f8a64435",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 770,
+      "interval": [
+        333,
+        1333
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 10,
+      "camera": {
+        "yaw": 10,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroknight.mdx": {
+          "archive": "D02",
+          "sha256": "7e97d0f7e1571ea201736a40dcc0d15efae9b86205a9f60a47d3b139f8a64435"
+        },
+        "heroknightbody.blp": {
+          "archive": "D02",
+          "sha256": "1ab4f6b21e2a0aba83f4e1227cc57cd4d124da7756936fbe8db68521283e1f01"
+        },
+        "heroknightweapon.blp": {
+          "archive": "D02",
+          "sha256": "7d29ec00062092d4408a45d2da8e2c2c8a84d60bc2da3e3920c3ed50621bc81b"
+        }
+      },
+      "alphaBounds": [
+        39,
+        87,
+        472,
+        424
+      ],
+      "previewSha256": "6696c0539925112b8c3433c824c793e098915902c4aa8f5a8680027ab151e809"
+    },
+    "H02F": {
+      "id": "H02F",
+      "model": "war3mapImported\\HeroCavalry.mdl",
+      "modelSha256": "fe388936f5efe2dfb712ff7cc1bc5a86342ee7df9b88912a275bb1bdd362712a",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 0,
+      "interval": [
+        0,
+        1000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 14,
+      "camera": {
+        "yaw": 14,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herocavalry.mdx": {
+          "archive": "D02",
+          "sha256": "fe388936f5efe2dfb712ff7cc1bc5a86342ee7df9b88912a275bb1bdd362712a"
+        },
+        "herocavalrycoth.blp": {
+          "archive": "D02",
+          "sha256": "70bbbcc3e56453aea525a09375829e4a34b66b576c66affdd7de9fec50a1a99e"
+        }
+      },
+      "alphaBounds": [
+        90,
+        39,
+        422,
+        473
+      ],
+      "previewSha256": "ace6d5f1a41af427e7215406cb2a9dee6e9a3fc34874c4d69417e8d6126fff1d"
+    },
+    "HRK1": {
+      "id": "HRK1",
+      "model": "war3mapImported\\HeroRuneKnight.mdl",
+      "modelSha256": "9157ece5c17f8d83c6dc50d2460dd4c921ecc953e84d77d056758e058063aca7",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 800,
+      "interval": [
+        0,
+        1333
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 20,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroruneknight.mdx": {
+          "archive": "D02",
+          "sha256": "9157ece5c17f8d83c6dc50d2460dd4c921ecc953e84d77d056758e058063aca7"
+        },
+        "heroruneknightmount.blp": {
+          "archive": "D02",
+          "sha256": "db94e60721eb322d0fc4646678babf2c1fda3103fa46fe6e04664c2df77d333b"
+        },
+        "heroruneknightbody.blp": {
+          "archive": "D02",
+          "sha256": "8bdf626443d85a5d88fef3f95438603305d9a9b5391bc65e3a3ebe52ec56d522"
+        },
+        "heroruneknightspear.blp": {
+          "archive": "D02",
+          "sha256": "1fca2e3e8f554b6dc57c0cc82e1b0f86e33461bcf2f693c9ea4779e25f71a55d"
+        },
+        "heroruneknightmira.blp": {
+          "archive": "D02",
+          "sha256": "391b3290b7c1e4186045ea1db2d6eca4e9079348219ea52c3a3d48d5ff317217"
+        },
+        "heroruneknightmiranecktransition.blp": {
+          "archive": "D02",
+          "sha256": "9c53de5c9e6163f2d417c6b5e3146c49af34db2ea950b1e767e7cfed21a123c3"
+        }
+      },
+      "alphaBounds": [
+        81,
+        38,
+        431,
+        473
+      ],
+      "previewSha256": "5cff4319e3d693bf01f47aa5a8fca0729fd979aad39b287953c92ed8a00a8773"
+    },
+    "H00I": {
+      "id": "H00I",
+      "model": "war3mapImported\\HeroCrusader.mdl",
+      "modelSha256": "3af9bfad078e81eb13c52af957794e0e043281d997ae13be51b22fe63dc99228",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 1000,
+      "interval": [
+        1000,
+        2500
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 10,
+      "camera": {
+        "yaw": 10,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 1,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herocrusader.mdx": {
+          "archive": "D02",
+          "sha256": "3af9bfad078e81eb13c52af957794e0e043281d997ae13be51b22fe63dc99228"
+        },
+        "textures/ribbonblur1.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8"
+        },
+        "herocrusadercoth.blp": {
+          "archive": "D02",
+          "sha256": "c2b9cd49fb7d206b67445377785881c5856b3638897e957b5289d9fad6d5d737"
+        },
+        "herocrusaderweapon.blp": {
+          "archive": "D02",
+          "sha256": "213e25d4cdc8d0f26cd20329bc4c5ceec236ee62af489c5b7548cb67e10d8a52"
+        }
+      },
+      "alphaBounds": [
+        41,
+        88,
+        472,
+        423
+      ],
+      "previewSha256": "8e77ab8a9c819ed57daac3724c7dbd6f704c7bdffbee4584bb8090bfe9c0dc59"
+    },
+    "H02O": {
+      "id": "H02O",
+      "model": "war3mapImported\\HeroRoyalGuard.mdl",
+      "modelSha256": "58e3fd33487ab058bca74532c4f293d1a44e921288c4e9bac96fe77475fd6e31",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 2650,
+      "interval": [
+        1000,
+        3000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 36,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroroyalguard.mdx": {
+          "archive": "D02",
+          "sha256": "58e3fd33487ab058bca74532c4f293d1a44e921288c4e9bac96fe77475fd6e31"
+        },
+        "heroroyalguardgriffin.blp": {
+          "archive": "D02",
+          "sha256": "153c7671fff0a2b30f5b6405bda03be35ce565cd3afa4bd024c44ce011ab54de"
+        },
+        "heroroyalguardarmor.blp": {
+          "archive": "D02",
+          "sha256": "f5672e0abef320909a81c9811f770baea2618f9e3e8f80a39cd091c3e2cc0763"
+        },
+        "heroroyalguardface.blp": {
+          "archive": "D02",
+          "sha256": "e609f623b0cd134efdd9e47f44f93d62baf8dde6b46db6a407e3f5133c86dc59"
+        },
+        "heroroyalguardhair.blp": {
+          "archive": "D02",
+          "sha256": "1da5ffb8aa23cc25aea658360dd6dc16800eca9a5fff4231b5ee093944340e4d"
+        },
+        "heroroyalguardshield.blp": {
+          "archive": "D02",
+          "sha256": "2f1bece8a36a4880190191f59852f3507175970007f97d7a8cb12a754378f32a"
+        },
+        "heroroyalguardahlspiess.blp": {
+          "archive": "D02",
+          "sha256": "9290040cc90748a8139862e7f17efaa037148775599c0cd39a54f79dae265e6e"
+        }
+      },
+      "alphaBounds": [
+        39,
+        67,
+        473,
+        443
+      ],
+      "previewSha256": "fee07d64ec4de31f2c64493bd6d6b35dceebef820e55fc243442eb51ebd45486"
+    },
+    "H00E": {
+      "id": "H00E",
+      "model": "war3mapImported\\HeroWizard.mdl",
+      "modelSha256": "c0049c6d30ac4a0b58f204b7fc5b81738ae8d6c3f302469ae4aa8005535cec42",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "stand 1",
+      "frame": 1021,
+      "interval": [
+        1021,
+        5640
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 13,
+      "camera": {
+        "yaw": 13,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\HeroWizard-Staff-Original.mdx",
+          "point": "weapon,right",
+          "ability": "AWI0",
+          "modelSha256": "6a9a7431465d649d086139644a6951c5d114f81ce99a4884009bd962bf126a83",
+          "frame": 0,
+          "sequence": "Stand",
+          "geosets": 2,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herowizard.mdx": {
+          "archive": "D02",
+          "sha256": "c0049c6d30ac4a0b58f204b7fc5b81738ae8d6c3f302469ae4aa8005535cec42"
+        },
+        "war3mapimported/herowizard-staff-original.mdx": {
+          "archive": "D02",
+          "sha256": "6a9a7431465d649d086139644a6951c5d114f81ce99a4884009bd962bf126a83"
+        },
+        "herowizardcoth.blp": {
+          "archive": "D02",
+          "sha256": "88a6a261a817296f19889184d9411904b2d543dabccb2c5d134065beb7c3cb2c"
+        },
+        "textures/ice.blp": {
+          "archive": "war3.mpq",
+          "sha256": "43444bce1c6c162d8413a52a2a14defc59449a62021b31738d81e11b4d53918d"
+        }
+      },
+      "alphaBounds": [
+        97,
+        38,
+        414,
+        473
+      ],
+      "previewSha256": "ff0a1ba2b165e8fb78d22eba5f0ad65c114ef920e0615c2512246610b4e19369"
+    },
+    "H02E": {
+      "id": "H02E",
+      "model": "war3mapImported\\HeroWitch.mdl",
+      "modelSha256": "61c29e2081dc45afcdb8bbea452ec45d518ff79fee529ae8a9f54aa1d418a8f1",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 750,
+      "interval": [
+        333,
+        1666
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\HeroWitch-Staff-Original.mdx",
+          "point": "weapon,right",
+          "ability": "AWF0",
+          "modelSha256": "372670c2e78d9b67f93e224ace42eee35f683b2051d6f2fb896abe0517010b35",
+          "frame": 0,
+          "sequence": "Stand",
+          "geosets": 1,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herowitch.mdx": {
+          "archive": "D02",
+          "sha256": "61c29e2081dc45afcdb8bbea452ec45d518ff79fee529ae8a9f54aa1d418a8f1"
+        },
+        "war3mapimported/herowitch-staff-original.mdx": {
+          "archive": "D02",
+          "sha256": "372670c2e78d9b67f93e224ace42eee35f683b2051d6f2fb896abe0517010b35"
+        },
+        "herowitchcoth.blp": {
+          "archive": "D02",
+          "sha256": "bec5c9a0c461a7e3a8d98a24c2649c84a616cab65bb385d98d1de9d47683789f"
+        }
+      },
+      "alphaBounds": [
+        97,
+        40,
+        412,
+        473
+      ],
+      "previewSha256": "15ecba6885a30c132dc6d2d0187d47b768e067ac7d6f3f7c87054d40fd8ceb71"
+    },
+    "E002": {
+      "id": "E002",
+      "model": "war3mapImported\\HeroSage.mdl",
+      "modelSha256": "b1dae1ad13e1d2a896c5ffa30f14f347616cffcca69761859afda264fdeec27c",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "stand",
+      "frame": 0,
+      "interval": [
+        0,
+        1000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 11,
+      "camera": {
+        "yaw": 11,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "Abilities\\Spells\\Items\\AIfb\\AIfbTarget.mdl",
+          "point": "weapon",
+          "ability": "A0HW",
+          "modelSha256": "90b79543cb2af26288ae2e6184ba629134b5b4825c65833608dd3f4ff122ac9f",
+          "frame": 0,
+          "sequence": "Stand",
+          "geosets": 2,
+          "particles": 1
+        }
+      ],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 3,
+          "reason": "foot-level hero/team glow",
+          "zMin": 16.524850845336914,
+          "zMax": 32.69009017944336
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herosage.mdx": {
+          "archive": "D02",
+          "sha256": "b1dae1ad13e1d2a896c5ffa30f14f347616cffcca69761859afda264fdeec27c"
+        },
+        "abilities/spells/items/aifb/aifbtarget.mdx": {
+          "archive": "war3.mpq",
+          "sha256": "90b79543cb2af26288ae2e6184ba629134b5b4825c65833608dd3f4ff122ac9f"
+        },
+        "herosagecoth.blp": {
+          "archive": "D02",
+          "sha256": "5474683efde556435b44b09b9a9c2627b18a16bfc919a05865f937264a1ec0cc"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "textures/red_glow2.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "a27bd78b60bd9d06f57976b33474dd492bf345d95ea6ded93beaf98cce6d907a"
+        },
+        "textures/lensflare1a.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "465162610e94a7200d75058180ba9bb7252af93a076cafa2bc874335a4392c49"
+        },
+        "replaceabletextures/weather/clouds8x8.blp": {
+          "archive": "war3.mpq",
+          "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56"
+        }
+      },
+      "alphaBounds": [
+        99,
+        38,
+        412,
+        473
+      ],
+      "previewSha256": "79a2ef45528868a79a3dc639e2a38c1056ce42f6201146d60b930292d8b0d0bd"
+    },
+    "H00K": {
+      "id": "H00K",
+      "model": "war3mapImported\\HeroHunter.mdl",
+      "modelSha256": "3ed15ced6e8f4875ca19b2415209ee5bab5a0a96c6a5be0eb634c90492c3b66a",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand - 1",
+      "frame": 0,
+      "interval": [
+        0,
+        1000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 13,
+      "camera": {
+        "yaw": 13,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herohunter.mdx": {
+          "archive": "D02",
+          "sha256": "3ed15ced6e8f4875ca19b2415209ee5bab5a0a96c6a5be0eb634c90492c3b66a"
+        },
+        "herohuntercoth.blp": {
+          "archive": "D02",
+          "sha256": "20609e6e4b33365a7bf4fb9bc533514029dd2ea003970990b9193cc67a0878c9"
+        }
+      },
+      "alphaBounds": [
+        166,
+        38,
+        346,
+        473
+      ],
+      "previewSha256": "af005e351e256e893848b8110ae932b5364da66e3dd1b7058ee56714f16e5a12"
+    },
+    "H00Q": {
+      "id": "H00Q",
+      "model": "war3mapImported\\HeroRanger.mdl",
+      "modelSha256": "0db1cf734e40c0f2df6832e77b78c0eaa1ddb732d86879d6bbb350d24c83a893",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand - 1",
+      "frame": 0,
+      "interval": [
+        0,
+        1000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 13,
+      "camera": {
+        "yaw": 13,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroranger.mdx": {
+          "archive": "D02",
+          "sha256": "0db1cf734e40c0f2df6832e77b78c0eaa1ddb732d86879d6bbb350d24c83a893"
+        },
+        "herorangerbody.blp": {
+          "archive": "D02",
+          "sha256": "e92fd4b57a69850852b6dc0671e3daa0cc813efc9a7c05b1fa77ba78475ee85c"
+        }
+      },
+      "alphaBounds": [
+        150,
+        38,
+        361,
+        473
+      ],
+      "previewSha256": "d17d508ebc5fbe3bf7d49ec8e6ff55ce7aef0c00c72c5aa168c2dd0acc9c42c7"
+    },
+    "E004": {
+      "id": "E004",
+      "model": "war3mapImported\\HeroBard.mdl",
+      "modelSha256": "02bcb0d7f33897439906f50cc56f940ee691a5efeacfbd800bb362c116516186",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 333,
+      "interval": [
+        333,
+        2333
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herobard.mdx": {
+          "archive": "D02",
+          "sha256": "02bcb0d7f33897439906f50cc56f940ee691a5efeacfbd800bb362c116516186"
+        },
+        "herobardbody.blp": {
+          "archive": "D02",
+          "sha256": "3b595bb7ec5d61952950a72237e004df2af5bffad6180c2803296f3a19626e7a"
+        },
+        "herobardcoth.blp": {
+          "archive": "D02",
+          "sha256": "64a7408cd226779615ecfeb82c20f54aa0e4b137545eda1331ae7fa8a0a405f6"
+        },
+        "units/creeps/medivh/medivh.blp": {
+          "archive": "war3.mpq",
+          "sha256": "e4e01e0c63bbca3aa0fc3dcd9cec13163673770f0370658ae2e711a428e49ac7"
+        },
+        "textures/mortarteam.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "034e289892ceeb179c459b35ec0357a04b9a2fedc77a2ff230340755310a5e92"
+        },
+        "units/human/rifleman/rifleman.blp": {
+          "archive": "war3.mpq",
+          "sha256": "d7b779b18b44489487ddc5d20a533a1ef88c0f0458305103465651fa48622c53"
+        }
+      },
+      "alphaBounds": [
+        117,
+        39,
+        394,
+        473
+      ],
+      "previewSha256": "52568714f43c4beaea5b9d030f1f98e9c05d45570150ed0786d528bf989ffd3a"
+    },
+    "E00G": {
+      "id": "E00G",
+      "model": "war3mapImported\\HeroDancer.mdl",
+      "modelSha256": "947eb0407c367fbb87e2d52aefd69a06554da49e459344439c063a24062d86ab",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 5400,
+      "interval": [
+        4000,
+        6000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-RedWhip.mdx",
+          "point": "left,hand",
+          "ability": "A0CF",
+          "modelSha256": "3c316bfd9741fb133260d05f2ee2edc0526ff65ca269c672b079182ef1b7366f",
+          "frame": 0,
+          "sequence": "Stand",
+          "geosets": 1,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 7,
+          "reason": "foot-level hero/team glow",
+          "zMin": 7.3964524269104,
+          "zMax": 14.863560676574707
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herodancer.mdx": {
+          "archive": "D02",
+          "sha256": "947eb0407c367fbb87e2d52aefd69a06554da49e459344439c063a24062d86ab"
+        },
+        "war3mapimported/attachment-redwhip.mdx": {
+          "archive": "D02",
+          "sha256": "3c316bfd9741fb133260d05f2ee2edc0526ff65ca269c672b079182ef1b7366f"
+        },
+        "herodancerbody.blp": {
+          "archive": "D02",
+          "sha256": "a72d9eb9026634c5af78c4db7c7c42ec543d7b89096c9dfa22e9438e458c61bf"
+        },
+        "herodancerfleg.blp": {
+          "archive": "D02",
+          "sha256": "e22351a18587b20e612e19a01d644d34572644c47ad62ae27b752ab856a4514c"
+        },
+        "herodancerfblack.blp": {
+          "archive": "D02",
+          "sha256": "3edb7110e6341696b09d7fec2cb0610a006ed711bad544d36fb607e6a3e0e58b"
+        },
+        "herodancerhand.blp": {
+          "archive": "D02",
+          "sha256": "ce001fd6dab8cf58954a19e87a55f4b5c755d52ca1200a117d4f45eb846af12d"
+        },
+        "herodancerface.blp": {
+          "archive": "D02",
+          "sha256": "a150ad1c7d802c921125df1577693eab0c6c787fbf25af005b23721ac0666a80"
+        },
+        "herodancerhair.blp": {
+          "archive": "D02",
+          "sha256": "957826e84f3ecdc8132806edf51e17559e954c537d56f5a4a6e7778a3ccc6825"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        }
+      },
+      "alphaBounds": [
+        170,
+        38,
+        341,
+        473
+      ],
+      "previewSha256": "f7c97bc1c0459a821e9c1f74e6bdca2b835f4fa2a4e6b755f79bfcbefceed8a1"
+    },
+    "E0GY": {
+      "id": "E0GY",
+      "model": "war3mapImported\\HeroGypsy.mdl",
+      "modelSha256": "859b6939319c2a24e245fa029d2e98d7432296df02a2c8aae2b24154a17fd4d4",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand 1",
+      "frame": 0,
+      "interval": [
+        0,
+        1000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 11,
+      "camera": {
+        "yaw": 11,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herogypsy.mdx": {
+          "archive": "D02",
+          "sha256": "859b6939319c2a24e245fa029d2e98d7432296df02a2c8aae2b24154a17fd4d4"
+        },
+        "herogypsybody.blp": {
+          "archive": "D02",
+          "sha256": "f885a27efb87a14a77bbd410641740aa960309ba2dd359acc88b303fd52b4b09"
+        },
+        "herogypsywhip.blp": {
+          "archive": "D02",
+          "sha256": "2e0ef05b2e7d7473c61669ea30a5958f1b11f38f84664ee26b6a56c42f468e73"
+        }
+      },
+      "alphaBounds": [
+        103,
+        40,
+        408,
+        473
+      ],
+      "previewSha256": "85538cfb3d402aad74482e4aeba00783125739f790e79e1e429bfafdd1094ee4"
+    },
+    "H00F": {
+      "id": "H00F",
+      "model": "war3mapImported\\HeroPriest.mdl",
+      "modelSha256": "8c72f71da2cc67b43ac391527ba905dbe6810667113fada346ef68f8e7d9eb57",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 100,
+      "interval": [
+        100,
+        1100
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 10,
+      "camera": {
+        "yaw": 10,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heropriest.mdx": {
+          "archive": "D02",
+          "sha256": "8c72f71da2cc67b43ac391527ba905dbe6810667113fada346ef68f8e7d9eb57"
+        },
+        "heropriestbody.blp": {
+          "archive": "D02",
+          "sha256": "bb6e635141250f799ec1f2731a349048d7c2ce5d2a3853b77b2dfe030b7c7773"
+        },
+        "heropriestweapon.blp": {
+          "archive": "D02",
+          "sha256": "a0efca420db0fb695da1c012f352a31832690387cb2cce8fc2d0049855b718e9"
+        }
+      },
+      "alphaBounds": [
+        61,
+        38,
+        451,
+        473
+      ],
+      "previewSha256": "d53ac37450f26af6948dc5a69eab10485606fc41e9bc0ac620e8c6395305489b"
+    },
+    "Otch": {
+      "id": "Otch",
+      "model": "war3mapImported\\HeroChampion.mdl",
+      "modelSha256": "eb1aaba21a40e201e1c695e757001a201ad1b2cf699133a2bb21bf44720f934d",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 0,
+      "interval": [
+        0,
+        1333
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herochampion.mdx": {
+          "archive": "D02",
+          "sha256": "eb1aaba21a40e201e1c695e757001a201ad1b2cf699133a2bb21bf44720f934d"
+        },
+        "herochampionbody.blp": {
+          "archive": "D02",
+          "sha256": "d2ed34a79c0e9d3a94da6a109e32f17be03063d81acc051d4383c7574d3eed8f"
+        }
+      },
+      "alphaBounds": [
+        172,
+        38,
+        339,
+        473
+      ],
+      "previewSha256": "3447a315276d81be01a5ca4cc1978a6ec3802e5149ebd9effdb348b57128ffbb"
+    },
+    "H00G": {
+      "id": "H00G",
+      "model": "war3mapImported\\HeroMonk.mdl",
+      "modelSha256": "9c11adeed8ec4fe34cff58ea5be9ef23896765836f3139727ca04e6613976826",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 33133,
+      "interval": [
+        33133,
+        34533
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 13,
+      "camera": {
+        "yaw": 13,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 5,
+          "reason": "foot-level hero/team glow",
+          "zMin": 1.9596561193466187,
+          "zMax": 9.593685150146484
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heromonk.mdx": {
+          "archive": "D02",
+          "sha256": "9c11adeed8ec4fe34cff58ea5be9ef23896765836f3139727ca04e6613976826"
+        },
+        "heromonkcoth.blp": {
+          "archive": "D02",
+          "sha256": "9f124756f6669f7e6a6c7d0a3004af965c62931ae25a9bb55f09ee92561c91b0"
+        },
+        "heromonkbelt.blp": {
+          "archive": "D02",
+          "sha256": "7a506f88746b002059830f57868a20145a3c0d944c48a7aec2c4d435ed598a69"
+        },
+        "heromonkface.blp": {
+          "archive": "D02",
+          "sha256": "74b4716da9ea85ef672f14abf38eac6d37fe5fde61ddc39f5f732d635550092b"
+        },
+        "heromonkhead.blp": {
+          "archive": "D02",
+          "sha256": "c1a9294d6c2575105a0192c91cb443293a5ccb460daed992d54a4cf8efa46a3d"
+        },
+        "heromonkhair.blp": {
+          "archive": "D02",
+          "sha256": "bd0617034109028d86ce5f9b27b76718501e1e91da248130a9dada7261a9f6e3"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        }
+      },
+      "alphaBounds": [
+        160,
+        40,
+        351,
+        473
+      ],
+      "previewSha256": "cacbf0f1525761549d5c6bdadb75c6ff350ecc4c90c1d8b8f59de6572d17c566"
+    },
+    "N00F": {
+      "id": "N00F",
+      "model": "war3mapImported\\HeroBlacksmith.mdl",
+      "modelSha256": "e9a745c59ac73f7ca0a85409c95618cf476910841f622a09aca9c3c27ac95545",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 333,
+      "interval": [
+        333,
+        2000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-BigMallet.mdx",
+          "point": "right,hand",
+          "ability": "A0GK",
+          "modelSha256": "1b5f084b447d53add0edd13a0a71dc4798fe238b9609d946ba9170b1bc03a751",
+          "frame": 0,
+          "sequence": "(static)",
+          "geosets": 1,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroblacksmith.mdx": {
+          "archive": "D02",
+          "sha256": "e9a745c59ac73f7ca0a85409c95618cf476910841f622a09aca9c3c27ac95545"
+        },
+        "war3mapimported/attachment-bigmallet.mdx": {
+          "archive": "D02",
+          "sha256": "1b5f084b447d53add0edd13a0a71dc4798fe238b9609d946ba9170b1bc03a751"
+        },
+        "heroblacksmithcoth.blp": {
+          "archive": "D02",
+          "sha256": "45407b186b9e741ffc15a9c73422fa9da61518a03a1facc2e16b4eff05869ece"
+        },
+        "textures/bigmallet.blp": {
+          "archive": "D02",
+          "sha256": "c6af2f0a6408e447d489c75e251ef857819a3e80fa02b1f7e8c9a3870e1ffa29"
+        }
+      },
+      "alphaBounds": [
+        152,
+        39,
+        359,
+        473
+      ],
+      "previewSha256": "c24d4ffbafc4019995ef5c2061447fc0985f1b0e4649f98be366c0d72540be88"
+    },
+    "H00H": {
+      "id": "H00H",
+      "model": "war3mapImported\\HeroAlchemist.mdl",
+      "modelSha256": "2725b2230ec5ad88d3aad11ac54207b73c7ef6f9a820d2b7141238903202bca4",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 333,
+      "interval": [
+        333,
+        1667
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 14,
+      "camera": {
+        "yaw": 14,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-SpikedMace.mdx",
+          "point": "right,hand",
+          "ability": "A0BK",
+          "modelSha256": "0f197b5fee16abf018b4f3bd7b1b0d4fedf9d62f412fe4aa92dbdf952f900558",
+          "frame": 100,
+          "sequence": "Stand",
+          "geosets": 2,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 5,
+          "reason": "foot-level hero/team glow",
+          "zMin": 4.358338356018066,
+          "zMax": 11.21208381652832
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroalchemist.mdx": {
+          "archive": "D02",
+          "sha256": "2725b2230ec5ad88d3aad11ac54207b73c7ef6f9a820d2b7141238903202bca4"
+        },
+        "war3mapimported/attachment-spikedmace.mdx": {
+          "archive": "D02",
+          "sha256": "0f197b5fee16abf018b4f3bd7b1b0d4fedf9d62f412fe4aa92dbdf952f900558"
+        },
+        "heroalchemistcoth.blp": {
+          "archive": "D02",
+          "sha256": "36a8b764ce9e11b5f49b0290d0a3a8b81bdec82e0c6db2e03cade02df1d526e6"
+        },
+        "replaceabletextures/commandbuttons/btnpotionred.blp": {
+          "archive": "war3.mpq",
+          "sha256": "6787f0df7a4e71b79ab92cfa92d57a4b4e09b17b579fc45f98cb487c89ba9b80"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "merchantcartatlas.blp": {
+          "archive": "D02",
+          "sha256": "64485dc25be0d8613abf6e3577c0f43ae4c0ecdd5c445b3b9a8459dccc940498"
+        },
+        "alchemistpotionatlas.blp": {
+          "archive": "D02",
+          "sha256": "17277e4025f6c704cebb742b1e485a3281fa8e77bcc552c5738f980217eb8b59"
+        },
+        "textures/gnoll.blp": {
+          "archive": "war3.mpq",
+          "sha256": "ffb0ce7e01f9215c03f64c68fb1d24d0b79003889d629ef65ebab266dc0e6d01"
+        },
+        "textures/hellscreamchaos.blp": {
+          "archive": "war3.mpq",
+          "sha256": "fc11695f202151a0be12ee09a4e9d7df91ce4b4b22897dcecf1f8fce85c19388"
+        }
+      },
+      "alphaBounds": [
+        118,
+        38,
+        395,
+        473
+      ],
+      "previewSha256": "3f2ac5a985a6c9546dc7a58f0640b609ecefafa9675ef43144f2be277c53f418"
+    },
+    "O001": {
+      "id": "O001",
+      "model": "war3mapImported\\HeroAssassin.mdl",
+      "modelSha256": "f8e17e2c26567f93e43ddd84f1c8762287c4c11063b244a38c02bb42b5b3b893",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 167,
+      "interval": [
+        167,
+        1567
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 11,
+      "camera": {
+        "yaw": 11,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 8,
+          "reason": "foot-level hero/team glow",
+          "zMin": 10.355034828186035,
+          "zMax": 20.808969497680664
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroassassin.mdx": {
+          "archive": "D02",
+          "sha256": "f8e17e2c26567f93e43ddd84f1c8762287c4c11063b244a38c02bb42b5b3b893"
+        },
+        "heroassassins.blp": {
+          "archive": "D02",
+          "sha256": "39b67e8de5c8d6fc7c2349ba39cff5a908ec642c6dfe242e7ef0717989060a69"
+        },
+        "heroassassincoth.blp": {
+          "archive": "D02",
+          "sha256": "e252c1178c598c2f410795932c1db52585d6d5e13672cda10955cf083bc4d407"
+        },
+        "heroassassinfoot.blp": {
+          "archive": "D02",
+          "sha256": "641a840ea5be5954daf3de6893cce738f3b34506668e0bcfb6a9684f53240c32"
+        },
+        "heroassassinp.blp": {
+          "archive": "D02",
+          "sha256": "96016e94528860b00b891a0754954b25a73347c9ef1de70f0afe8be93a90192a"
+        },
+        "heroassassinf.blp": {
+          "archive": "D02",
+          "sha256": "0527d9174cd9d0a68e0fb41cc4bbb2e3e4ce6016da5dd747e0086fe004a8544f"
+        },
+        "heroassassinhead.blp": {
+          "archive": "D02",
+          "sha256": "e5847577adc2e989d8eabda80c43df56d67ab222cdd14199b0221dec87adb9e4"
+        },
+        "heroassassinhand.blp": {
+          "archive": "D02",
+          "sha256": "52a8c99f2a27901f871299807a9f1852946164d17b76b2937576e17dac37d216"
+        },
+        "heroassassinweapon.blp": {
+          "archive": "D02",
+          "sha256": "af721436fab1f3387bd3a4f99afaf267f9658203b3af1f8d03b17bf46e06cb44"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        }
+      },
+      "alphaBounds": [
+        105,
+        38,
+        410,
+        473
+      ],
+      "previewSha256": "98a723fe42338b007f5423d00bda8ce1d07f4a73aa324ed82476d7bb45f6e961"
+    },
+    "Obla": {
+      "id": "Obla",
+      "model": "war3mapImported\\HeroGuillotine.mdl",
+      "modelSha256": "98ef84758313a63cde3d3602b586e6baeb6ee26649abd0e04c61a92dedafe056",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 633,
+      "interval": [
+        633,
+        2633
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 14,
+      "camera": {
+        "yaw": 14,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 1,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroguillotine.mdx": {
+          "archive": "D02",
+          "sha256": "98ef84758313a63cde3d3602b586e6baeb6ee26649abd0e04c61a92dedafe056"
+        },
+        "heroguillotineslam.blp": {
+          "archive": "D02",
+          "sha256": "95808eb5350881817d2fa2c6e78a2c35925c2250180abd7dd05a3f19ba4ecb7d"
+        },
+        "heroguillotinehead.blp": {
+          "archive": "D02",
+          "sha256": "48842a95d24b44bc00446273cda8c0bf3d51063105f0f40d07cba305081819cf"
+        },
+        "heroguillotinecoth.blp": {
+          "archive": "D02",
+          "sha256": "c11cdb2aaac0267a37f15b01d9d9d2584823be98358792fb4d2ae94bf722e586"
+        },
+        "heroguillotinebody.blp": {
+          "archive": "D02",
+          "sha256": "d459585f2de76b441ea05cc8dffb0bea7e96e97259b0d91f5e0e0982f3051bfe"
+        }
+      },
+      "alphaBounds": [
+        159,
+        38,
+        351,
+        473
+      ],
+      "previewSha256": "1233def17f6553e8c679e0351e0d0ebeec9827f66f31be798cab98ff39d36d7a"
+    },
+    "E003": {
+      "id": "E003",
+      "model": "war3mapImported\\HeroRogue.mdl",
+      "modelSha256": "b996510821503494e318ee7a425513e60741843059bb42a2c4f264b64650f9a8",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 0,
+      "interval": [
+        0,
+        1000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 10,
+      "camera": {
+        "yaw": 10,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herorogue.mdx": {
+          "archive": "D02",
+          "sha256": "b996510821503494e318ee7a425513e60741843059bb42a2c4f264b64650f9a8"
+        },
+        "heroroguecoth.blp": {
+          "archive": "D02",
+          "sha256": "b8a438db42cf3f887e91bbf13c792e97690dc844f96cc6e12e42336e59f3163a"
+        }
+      },
+      "alphaBounds": [
+        75,
+        38,
+        437,
+        473
+      ],
+      "previewSha256": "eac2e8d988d270c91326979bdc2ae69abeab48bb40ec5fff35e0d42a68f6e912"
+    },
+    "H00W": {
+      "id": "H00W",
+      "model": "war3mapImported\\HeroSuperNovice.mdl",
+      "modelSha256": "a3f61bd4ab404ad37f5ec6d4a618112dec7356c3e204fa1bee8c9836d8597398",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 3333,
+      "interval": [
+        3333,
+        6000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-NoviceWeapon.mdx",
+          "point": "right,hand",
+          "ability": "A0EI",
+          "modelSha256": "79018a8503ecf7fae2866364a829f49dd900ec84007186a98fc93750716d55d5",
+          "frame": 100,
+          "sequence": "Stand",
+          "geosets": 7,
+          "particles": 0
+        },
+        {
+          "path": "war3mapImported\\Attachment-WoodenShield.mdx",
+          "point": "left,hand",
+          "ability": "A0BL",
+          "modelSha256": "2d6a03468674ea9f1e45147c2218ac3fc7c0ba0577d0996bc4ecb14d82f1fec2",
+          "frame": 0,
+          "sequence": "(static)",
+          "geosets": 2,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 6,
+          "reason": "foot-level hero/team glow",
+          "zMin": 2.204612970352173,
+          "zMax": 10.792889595031738
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herosupernovice.mdx": {
+          "archive": "D02",
+          "sha256": "a3f61bd4ab404ad37f5ec6d4a618112dec7356c3e204fa1bee8c9836d8597398"
+        },
+        "war3mapimported/attachment-noviceweapon.mdx": {
+          "archive": "D02",
+          "sha256": "79018a8503ecf7fae2866364a829f49dd900ec84007186a98fc93750716d55d5"
+        },
+        "war3mapimported/attachment-woodenshield.mdx": {
+          "archive": "D02",
+          "sha256": "2d6a03468674ea9f1e45147c2218ac3fc7c0ba0577d0996bc4ecb14d82f1fec2"
+        },
+        "herosupernovicehead.blp": {
+          "archive": "D02",
+          "sha256": "2618a2e5fe47e0accc3c21980b67a4cbe8dacc9d30325d4f2f0a50780bb0b885"
+        },
+        "herosupernovicecoth.blp": {
+          "archive": "D02",
+          "sha256": "136f9d39ec9961fd6f90df13aebd9f22ad88afa7280927d19b3cb024e18b0afd"
+        },
+        "herosupernoviceface.blp": {
+          "archive": "D02",
+          "sha256": "ef1e85e23100675e5880183535581b957182d2f3ec0a5f9fa4833389e5e301bf"
+        },
+        "herosupernovicehand.blp": {
+          "archive": "D02",
+          "sha256": "bf2a6ef904da5a1214dd33c48b4022dc6c6554b5c9c7000dd1801793b3b2144c"
+        },
+        "heronovicefoot.blp": {
+          "archive": "D02",
+          "sha256": "778c74d0df3413446938e484973f8903effbaa0c23d8060a359164c967a74bbd"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "textures/campaignorcaxe.blp": {
+          "archive": "war3.mpq",
+          "sha256": "1241634bb893a3a263df3843ca696b2f9f5ccded0b0c15a74ce7aa58e77010a6"
+        },
+        "textures/citystructures.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "5063ea00262c50d96dd9e5ef935195bd88cf2d3db4dd2ad90685c4bdb5463332"
+        },
+        "ui/glues/singleplayer/humancampaign3d/humancampaignswordhandlr.blp": {
+          "archive": "war3.mpq",
+          "sha256": "f2c89aa2d69e62e46f6266cab6224edee63c589a8246a9a2c114fdd1bb7fac04"
+        },
+        "ui/glues/mainmenu/mainmenu3d/shieldwood.blp": {
+          "archive": "war3.mpq",
+          "sha256": "783ca8e12d5ecfb64d71fd09c9644d07db68f63b2b7ee55145b447d470ef5afa"
+        }
+      },
+      "alphaBounds": [
+        160,
+        39,
+        351,
+        473
+      ],
+      "previewSha256": "cba1cfe9a841bedd2bd88c1e8d95c84a44de2997f47bdfe8e5ef263a84ee1277"
+    },
+    "H011": {
+      "id": "H011",
+      "model": "war3mapImported\\HeroSuperNovice.mdl",
+      "modelSha256": "a3f61bd4ab404ad37f5ec6d4a618112dec7356c3e204fa1bee8c9836d8597398",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 3333,
+      "interval": [
+        3333,
+        6000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-Wand.mdx",
+          "point": "right,hand",
+          "ability": "A0F8",
+          "modelSha256": "d25aa75a085186675f5a12793b62a38f2481bc62c40d818b7b8853ad15df7c05",
+          "frame": 3333,
+          "sequence": "Stand",
+          "geosets": 5,
+          "particles": 2
+        }
+      ],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 6,
+          "reason": "foot-level hero/team glow",
+          "zMin": 2.204612970352173,
+          "zMax": 10.792889595031738
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herosupernovice.mdx": {
+          "archive": "D02",
+          "sha256": "a3f61bd4ab404ad37f5ec6d4a618112dec7356c3e204fa1bee8c9836d8597398"
+        },
+        "war3mapimported/attachment-wand.mdx": {
+          "archive": "D02",
+          "sha256": "d25aa75a085186675f5a12793b62a38f2481bc62c40d818b7b8853ad15df7c05"
+        },
+        "herosupernovicehead.blp": {
+          "archive": "D02",
+          "sha256": "2618a2e5fe47e0accc3c21980b67a4cbe8dacc9d30325d4f2f0a50780bb0b885"
+        },
+        "herosupernovicecoth.blp": {
+          "archive": "D02",
+          "sha256": "136f9d39ec9961fd6f90df13aebd9f22ad88afa7280927d19b3cb024e18b0afd"
+        },
+        "herosupernoviceface.blp": {
+          "archive": "D02",
+          "sha256": "ef1e85e23100675e5880183535581b957182d2f3ec0a5f9fa4833389e5e301bf"
+        },
+        "herosupernovicehand.blp": {
+          "archive": "D02",
+          "sha256": "bf2a6ef904da5a1214dd33c48b4022dc6c6554b5c9c7000dd1801793b3b2144c"
+        },
+        "heronovicefoot.blp": {
+          "archive": "D02",
+          "sha256": "778c74d0df3413446938e484973f8903effbaa0c23d8060a359164c967a74bbd"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "textures/dust6.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "d3f72b04d8caf51c8bff9407a27147ff26d0f7abc9b61e2da046d3b1c61d4fd0"
+        },
+        "textures/bloodelf-spellthief.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "f9e6b78e4332a9a608eae5c60605da81c9716f03efe75338d4cc23a53d5c8b25"
+        },
+        "units/creeps/skeletonorc/skeletonorc.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "6ba8281c1aae652053b3583cb0eb9bc9015a5b27add7c9a63c93bb1d2c0fe711"
+        },
+        "textures/genericglow64.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef"
+        },
+        "textures/ice3b.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "bd02f6859151262b06e9b623de60aac823ecdc6250e6aed3a3ea62bb48c5fbf9"
+        },
+        "textures/sacrificialaltarskull1.blp": {
+          "archive": "War3x.mpq",
+          "sha256": "35eee0bfc2af49373c93f1bbbbfbc49a7403e76b73a64befa76897a0956a7aea"
+        }
+      },
+      "alphaBounds": [
+        149,
+        38,
+        363,
+        473
+      ],
+      "previewSha256": "81a6f1d023d12a7c68b3c7427e1f68eed3da1a77e86bdd4feac2186e6ab7b7c2"
+    },
+    "O00K": {
+      "id": "O00K",
+      "model": "war3mapImported\\HeroSoulLinker.mdl",
+      "modelSha256": "5340dcde0bf3c9202af4934f613628318bcb15d27e8859f9cfe8c303e1b84204",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand 1",
+      "frame": 0,
+      "interval": [
+        0,
+        1666
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 3,
+          "reason": "foot-level hero/team glow",
+          "zMin": 5.757688522338867,
+          "zMax": 22.977441787719727
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herosoullinker.mdx": {
+          "archive": "D02",
+          "sha256": "5340dcde0bf3c9202af4934f613628318bcb15d27e8859f9cfe8c303e1b84204"
+        },
+        "herosoullinkercoth.blp": {
+          "archive": "D02",
+          "sha256": "700dffcf07a0f177f651d049f3fa0e6da5a188fab7dbfa866d6b801a0e6e4351"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        }
+      },
+      "alphaBounds": [
+        112,
+        38,
+        399,
+        473
+      ],
+      "previewSha256": "21ee52b83230a80dcbd2996a31644d871e0907edb3add27ce680a92e93bc8039"
+    },
+    "H020": {
+      "id": "H020",
+      "model": "war3mapImported\\HeroStarGladiator.mdl",
+      "modelSha256": "7ebe14fd2e26faca3e002611ce60513c312925b3498d58ce3377fa0d039f18ff",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "stand",
+      "frame": 1000,
+      "interval": [
+        1000,
+        2460
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 1,
+          "reason": "foot-level hero/team glow",
+          "zMin": 4.966159343719482,
+          "zMax": 8.785262107849121
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herostargladiator.mdx": {
+          "archive": "D02",
+          "sha256": "7ebe14fd2e26faca3e002611ce60513c312925b3498d58ce3377fa0d039f18ff"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        },
+        "herostargladiatorface.blp": {
+          "archive": "D02",
+          "sha256": "e7d778f4ba5fc3cef53c552262713c9445c01eb267c8bf8e91c199ffc6fd89c7"
+        },
+        "herostargladiatorbody.blp": {
+          "archive": "D02",
+          "sha256": "3248c1c093a73aa5ab67293e734c8de645ed8e7406fc295d27c35bfbda4a1332"
+        },
+        "herostargladiatorhead.blp": {
+          "archive": "D02",
+          "sha256": "e962a1324add98ed279c5b74f2d76ddceda516dfc42e9cf6a0ea849818382013"
+        }
+      },
+      "alphaBounds": [
+        144,
+        38,
+        367,
+        473
+      ],
+      "previewSha256": "47cb19aab7aa9368963d4704780b5ff01e3ebe869546380d5dc07297fdeb82ec"
+    },
+    "Ofar": {
+      "id": "Ofar",
+      "model": "war3mapImported\\HeroSummon.mdl",
+      "modelSha256": "a6700a863e4db381eb92425a61d2f886d3e11edf07d53b9f23ddcd4bc2f04cc6",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand 1",
+      "frame": 33,
+      "interval": [
+        33,
+        1033
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 13,
+      "camera": {
+        "yaw": 13,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-TigerWeapon.mdx",
+          "point": "right,hand",
+          "ability": "A0H2",
+          "modelSha256": "03cfa14e84c2bf4e59d35ba9792049f14120ae298a74d7951af79d75f94b0a7b",
+          "frame": 100,
+          "sequence": "Stand",
+          "geosets": 1,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herosummon.mdx": {
+          "archive": "D02",
+          "sha256": "a6700a863e4db381eb92425a61d2f886d3e11edf07d53b9f23ddcd4bc2f04cc6"
+        },
+        "war3mapimported/attachment-tigerweapon.mdx": {
+          "archive": "D02",
+          "sha256": "03cfa14e84c2bf4e59d35ba9792049f14120ae298a74d7951af79d75f94b0a7b"
+        },
+        "herosummonbody.blp": {
+          "archive": "D02",
+          "sha256": "514f0811640a80f67e657ff6f224fe2ef2ae6a517b478c28855b2ad347c60179"
+        },
+        "units/orc/tauren/minotaur.blp": {
+          "archive": "war3.mpq",
+          "sha256": "589048023c7853b9ff9a0ed602c9e124218d50bf35bb2f095f5680d3199e9314"
+        }
+      },
+      "alphaBounds": [
+        113,
+        39,
+        398,
+        473
+      ],
+      "previewSha256": "23e344c5177a7b353c4f4607007e02ee02b0c9709e103c7c149fa30b2e478c28"
+    },
+    "Oshd": {
+      "id": "Oshd",
+      "model": "war3mapImported\\HeroDoram.mdl",
+      "modelSha256": "f92e2ab8c8569eaae4fd1d718279d1326d7650cbaa77efa4386d116f40560761",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand 1",
+      "frame": 33,
+      "interval": [
+        33,
+        1033
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 13,
+      "camera": {
+        "yaw": 13,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [
+        {
+          "path": "war3mapImported\\Attachment-ExquisiteFoxtail.mdx",
+          "point": "right,hand",
+          "ability": "AFX0",
+          "modelSha256": "2b90abee5a7b219ed0369b2537119f79db5974358b5491193c2a9271fd4c7e48",
+          "frame": 0,
+          "sequence": "Stand",
+          "geosets": 1,
+          "particles": 0
+        }
+      ],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herodoram.mdx": {
+          "archive": "D02",
+          "sha256": "f92e2ab8c8569eaae4fd1d718279d1326d7650cbaa77efa4386d116f40560761"
+        },
+        "war3mapimported/attachment-exquisitefoxtail.mdx": {
+          "archive": "D02",
+          "sha256": "2b90abee5a7b219ed0369b2537119f79db5974358b5491193c2a9271fd4c7e48"
+        },
+        "herodorambody.blp": {
+          "archive": "D02",
+          "sha256": "612bea04e22be27ea8dd6b7b700f4d5783db5e7b445fb7bd07c756cbf6610acd"
+        },
+        "attachment-exquisitefoxtail.blp": {
+          "archive": "D02",
+          "sha256": "9733987eb14c36af81755db9709808fee7d600c098bbf9effeebf8d97c2aefba"
+        }
+      },
+      "alphaBounds": [
+        112,
+        39,
+        399,
+        473
+      ],
+      "previewSha256": "c800ea6d67ed6dde0493b0906390a6afcf9a23d4cc44649312c45ff9602c50e4"
+    },
+    "E006": {
+      "id": "E006",
+      "model": "war3mapImported\\HeroRinger.mdl",
+      "modelSha256": "d91a8040805f0982989e0e3350f569e99bd04bbcfcadd7d39d7f6beaef6035eb",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "stand",
+      "frame": 0,
+      "interval": [
+        0,
+        1666
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": null,
+      "hiddenGeosets": [
+        {
+          "geoset": 2,
+          "reason": "foot-level hero/team glow",
+          "zMin": 7.596945762634277,
+          "zMax": 8.804133415222168
+        }
+      ],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroringer.mdx": {
+          "archive": "D02",
+          "sha256": "d91a8040805f0982989e0e3350f569e99bd04bbcfcadd7d39d7f6beaef6035eb"
+        },
+        "heroringercoth.blp": {
+          "archive": "D02",
+          "sha256": "e68ad49116c179c7f64ca921fc5333315d13a4fc9650bd884a37e42eefddd4ec"
+        },
+        "replaceabletextures/teamcolor/teamcolor00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6"
+        },
+        "replaceabletextures/teamglow/teamglow00.blp": {
+          "archive": "war3.mpq",
+          "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38"
+        }
+      },
+      "alphaBounds": [
+        142,
+        38,
+        369,
+        473
+      ],
+      "previewSha256": "f4d95df050e30434d3f86f91da61c0017a1b859a383ac4401b776f67b91b2884"
+    },
+    "O008": {
+      "id": "O008",
+      "model": "war3mapImported\\HeroNinja.mdl",
+      "modelSha256": "596363e7c91723186168f0a6251f41bbb6c6973f15dfac5816fe1941f6258087",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "stand",
+      "frame": 333,
+      "interval": [
+        333,
+        2333
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/heroninja.mdx": {
+          "archive": "D02",
+          "sha256": "596363e7c91723186168f0a6251f41bbb6c6973f15dfac5816fe1941f6258087"
+        },
+        "heroninjacoth.blp": {
+          "archive": "D02",
+          "sha256": "fbaf95e8130cf678293d627b9236c7e4ead674f69cc823b8c2314b97692a4e17"
+        }
+      },
+      "alphaBounds": [
+        146,
+        38,
+        366,
+        473
+      ],
+      "previewSha256": "f7cc3061c3e5beb0ecd742d4229d8f8201dbb96d55e7efe521de5824206de3eb"
+    },
+    "OK01": {
+      "id": "OK01",
+      "model": "war3mapImported\\HeroKagero.mdl",
+      "modelSha256": "e8e2334e88815c87349c3329cfad23fafc7033c1add00703e0213d35cb145162",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 650,
+      "interval": [
+        333,
+        1666
+      ],
+      "frontBaseline": -14,
+      "leftOffset": 12,
+      "camera": {
+        "yaw": -2,
+        "pitch": 13,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herokagero.mdx": {
+          "archive": "D02",
+          "sha256": "e8e2334e88815c87349c3329cfad23fafc7033c1add00703e0213d35cb145162"
+        },
+        "herokagerobody.blp": {
+          "archive": "D02",
+          "sha256": "fb73630960f0b52954ac0ffbb4d9a6ccbb383bd167add0a9354551e17e279117"
+        },
+        "herokageroface.blp": {
+          "archive": "D02",
+          "sha256": "23d6b15f40ef304b9fb45490171d8347fa94c5db6c43a5f7ab184dc58846a82d"
+        },
+        "kagerofengmohuuma.blp": {
+          "archive": "D02",
+          "sha256": "3a5ae7ea7f0f4f67185dbc3d5847dfdb8e9c67632e87911b3dbf7eb692f7f40a"
+        }
+      },
+      "alphaBounds": [
+        122,
+        38,
+        389,
+        473
+      ],
+      "previewSha256": "36d22772ddc5fceef11c8339a8df005322fabe41baeb42b2599db8a9ce3837ff"
+    },
+    "H0R1": {
+      "id": "H0R1",
+      "model": "war3mapImported\\HeroRangerRider.mdl",
+      "modelSha256": "d6b381489a4f2a613f04c52feaedcf0dcebb7ee1b0f5d4c27ab7b14263c8c17d",
+      "teamColor": 0,
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "sequence": "Stand",
+      "frame": 0,
+      "interval": [
+        0,
+        2000
+      ],
+      "frontBaseline": 0,
+      "leftOffset": 15,
+      "camera": {
+        "yaw": 15,
+        "pitch": 19,
+        "projection": "orthographic"
+      },
+      "attachments": [],
+      "footGlowAbility": "A0GI",
+      "hiddenGeosets": [],
+      "missingVisibleTextures": [],
+      "limits": {
+        "particlesOmitted": 0,
+        "billboardNodes": 0,
+        "textureAnimations": 0,
+        "textureAnimationsSampled": true,
+        "billboardCameraApplied": true
+      },
+      "unavailableTextureSlots": [],
+      "sources": {
+        "war3mapimported/herorangerrider.mdx": {
+          "archive": "D02",
+          "sha256": "d6b381489a4f2a613f04c52feaedcf0dcebb7ee1b0f5d4c27ab7b14263c8c17d"
+        },
+        "herorangerbody.blp": {
+          "archive": "D02",
+          "sha256": "e92fd4b57a69850852b6dc0671e3daa0cc813efc9a7c05b1fa77ba78475ee85c"
+        },
+        "herorangerwolf.blp": {
+          "archive": "D02",
+          "sha256": "660d0750ddb411e45a95e0471926138246f57ab6fc2527b014f43459f7e6f17c"
+        }
+      },
+      "alphaBounds": [
+        124,
+        38,
+        387,
+        472
+      ],
+      "previewSha256": "1fcbb37ff53eb983f90cb8d12e850459925caecc6bae08f813b2240878e8c4c8"
+    }
+  }
+}

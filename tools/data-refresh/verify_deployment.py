@@ -22,7 +22,11 @@ for src in re.findall(r'<script\s+src="([^"]+)"', html):
     rel, _, query = src.removeprefix('./').partition('?')
     files[rel] = ('?' + query) if query else ''
 models = {catalog['assets'][m['portrait']].removeprefix('./') for m in catalog['monsters']}
-for rel in models:
+job_models = {job[key].removeprefix('./') for job in catalog.get('jobs', [])
+              for key in ('model', 'riderModel') if job.get(key)}
+if any('job-models-' in path for path in files):
+    assert len(job_models) == len(catalog['jobs']) + 1, 'Missing D02 job models or wolf rider'
+for rel in models | job_models:
     assert rel.startswith('atlas-models/'), rel
     files[rel] = ''
 
@@ -48,7 +52,7 @@ def check(entry):
 with ThreadPoolExecutor(max_workers=8) as pool:
     records = list(pool.map(check, files.items()))
 report = {'site': args.site, 'version': catalog['meta']['version'],
-          'modelImages': len(models), 'checkedFiles': len(records),
+          'modelImages': len(models), 'jobModels': len(job_models), 'checkedFiles': len(records),
           'passed': all(r['passed'] for r in records), 'files': records}
 if args.output:
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
