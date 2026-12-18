@@ -14,7 +14,7 @@ def decode(p):
  except Exception:
   with Image.open(p) as im:im.load();return np.array(im.convert('RGBA'))
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def render(scene,texture_root,out,yaw=12,pitch=16,size=512,supersample=2,unit_color=(255,255,255),allow_missing=False,hide_geosets=()):
+def render(scene,texture_root,out,yaw=12,pitch=16,size=512,supersample=2,unit_color=(255,255,255),allow_missing=False,hide_geosets=(),unit_opacity=255,legacy_cutout=False):
  m=json.loads(Path(scene).read_text()); texture_root=Path(texture_root); paths={str(p.relative_to(texture_root)).replace('\\','/').lower():p for p in texture_root.rglob('*') if p.is_file()}
  textures=[];texture_report=[];missing=[]
  for i,t in enumerate(m['textures']):
@@ -50,10 +50,14 @@ def render(scene,texture_root,out,yaw=12,pitch=16,size=512,supersample=2,unit_co
     anim=l['uvAnimation'];q=np.asarray(uv,dtype=np.float32).reshape(-1,2)+np.asarray(anim['translation'][:2]);q-=.5;rz,rw=anim['rotation'][2:4];angle=2*math.atan2(rz,rw);rot=np.array([[math.cos(angle),-math.sin(angle)],[math.sin(angle),math.cos(angle)]]);q=q@rot.T;q=q*anim['scale'][0]+.5;layer_uv=np.ascontiguousarray(q.reshape(-1),dtype=np.float32)
    calls.append((0 if l['filterMode']<=1 else 1,mat['priorityPlane'],li,float(pp[:,2].mean()),pp,nn,np.ascontiguousarray(fs),layer_uv,tex,l,a,np.ascontiguousarray(tint),m['textures'][l['textureId']]['flags']))
  for _,_,_,_,pp,nn,fs,uv,tex,l,a,tint,wrap in sorted(calls,key=lambda c:c[:4]):
-  lib.draw_rgba(S,S,pp.ctypes.data,nn.ctypes.data,fs.ctypes.data,len(fs),uv.ctypes.data,tex.ctypes.data,tex.shape[1],tex.shape[0],l['filterMode'],a,tint.ctypes.data,l['flags'],wrap,rgba.ctypes.data,depth.ctypes.data)
+  lib.draw_rgba(S,S,pp.ctypes.data,nn.ctypes.data,fs.ctypes.data,len(fs),uv.ctypes.data,tex.ctypes.data,tex.shape[1],tex.shape[0],l['filterMode'],a,tint.ctypes.data,l['flags'] | (0x10000 if legacy_cutout else 0),wrap,rgba.ctypes.data,depth.ctypes.data)
  # C raster stores premultiplied RGB. PIL resizing expects straight RGBA.
  alpha=rgba[:,:,3:4];rgb=np.divide(rgba[:,:,:3],alpha,out=np.zeros_like(rgba[:,:,:3]),where=alpha>0)
- pixels=np.dstack((np.clip(rgb,0,1),np.clip(alpha,0,1)));im=Image.fromarray(np.uint8(np.clip(pixels*255,0,255)),'RGBA');im=im.resize((size,size),Image.Resampling.LANCZOS);Path(out).parent.mkdir(parents=True,exist_ok=True);im.save(out,format='WEBP',lossless=True,method=6)
+ pixels=np.dstack((np.clip(rgb,0,1),np.clip(alpha,0,1)));im=Image.fromarray(np.uint8(np.clip(pixels*255,0,255)),'RGBA');im=im.resize((size,size),Image.Resampling.LANCZOS)
+ # Unit opacity applies once to the resolved silhouette, after resampling.
+ if not 0 <= unit_opacity <= 255:raise ValueError('Invalid unit opacity')
+ if unit_opacity != 255:im.putalpha(im.getchannel('A').point(lambda a: round(a*unit_opacity/255)))
+ Path(out).parent.mkdir(parents=True,exist_ok=True);im.save(out,format='WEBP',lossless=True,method=6)
  al=np.array(im)[:,:,3];ys,xs=np.where(al>0);bounds=[int(xs.min()),int(ys.min()),int(xs.max()),int(ys.max())] if len(xs) else None
  report={'sourceModel':m['path'],'modelSha256':m['modelSha256'],'sequence':m['sequence'],'frame':m['frame'],'camera':{'yaw':yaw,'pitch':pitch,'projection':'orthographic'},'size':[size,size],'modelColor':list(unit_color),'textureSources':texture_report,'missingVisibleTextures':missing,'hiddenGeosets':hidden,'limits':m['limits'],'alphaBounds':bounds,'alphaPixels':int((al>0).sum()),'previewSha256':sha(out),'preview':str(out),'renderer':'MDX800 CPU skinning + layer blend/alpha + exact BLP texture sampling; static only','unsupportedTextureAnimation':bool(m['limits']['textureAnimations']) and not m['limits'].get('textureAnimationsSampled',False),'poseCamera':m.get('poseCamera'),'geosetColorOrder':'BGR converted to RGB per MDX shader','textureDecoder':'BLP1 JPEG alpha-preserving legacy decoder first; Pillow fallback','additiveAlphaExport':'additive color energy represented as transparent RGBA coverage','framingMinZ':m.get('framingMinZ'),'framingException':m.get('framingException')}
  Path(str(out)+'.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));return report

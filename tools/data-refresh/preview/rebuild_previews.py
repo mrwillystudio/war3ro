@@ -44,7 +44,7 @@ class Sources:
         self.plan = plan
         self.fetch_native = fetch_native
         self.cached = {}
-        self.native = {str(p.relative_to(native_root)).lower(): p
+        self.native = {p.relative_to(native_root).as_posix().lower(): p
                        for p in native_root.rglob('*') if p.is_file()} if native_root else {}
 
     def get(self, path, expected_sha, model=False):
@@ -111,7 +111,7 @@ def merge_attachment(parent, child, spec):
         parent['geosets'].append(geoset)
 
 
-def rebuild(row, sources, output):
+def rebuild(row, sources, output, *, legacy=False):
     sid = row['id']
     camera = row['camera']
     scene_path = output / (sid + '.scene.json')
@@ -124,7 +124,7 @@ def rebuild(row, sources, output):
                        spec['frame'], camera)
         merge_attachment(scene, child, spec)
     rgba = row.get('previewRGBA', [*row['modelColor'], 255])
-    if rgba[3] != 255:
+    if legacy and rgba[3] != 255:
         for geoset in scene['geosets']:
             geoset['alpha'] *= rgba[3] / 255
     if 'framingMinZ' in row:
@@ -140,7 +140,8 @@ def rebuild(row, sources, output):
             sources.get(texture['path'], texture['sha256'])
     scene_path.write_text(json.dumps(scene, separators=(',', ':')))
     report = render(scene_path, sources.target, output / (sid + '.webp'),
-                    yaw=camera['yaw'], pitch=camera['pitch'], size=512, unit_color=rgba[:3])
+                    yaw=camera['yaw'], pitch=camera['pitch'], size=512, unit_color=rgba[:3],
+                    unit_opacity=255 if legacy else rgba[3], legacy_cutout=legacy)
     report['expectedPreviewSha256'] = row['previewSha256']
     report['imageHashMatches'] = report['previewSha256'] == row['previewSha256']
     report['runtimeColorSource'] = row.get('runtimeColorSource')
@@ -169,7 +170,7 @@ if __name__ == '__main__':
     selected = args.only or list(plan['renders'])
     reports = []
     for sid in selected:
-        report = rebuild(plan['renders'][sid], sources, output)
+        report = rebuild(plan['renders'][sid], sources, output, legacy=plan.get('rendererVersion', 1) == 1)
         reports.append(report)
         print(json.dumps(report), flush=True)
     (output / 'reproduction-report.json').write_text(json.dumps(reports, indent=2))

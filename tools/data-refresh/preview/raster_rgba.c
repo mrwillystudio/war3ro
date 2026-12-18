@@ -17,7 +17,12 @@ void draw_rgba(int W,int H,const float* xyz,const float* normal,const uint32_t* 
    u=(wrap&1)?u-floorf(u):cl(u,0,1);v=(wrap&2)?v-floorf(v):cl(v,0,1);
    float tx=u*(tw-1),ty=v*(th-1);int x0=floorf(tx),y0=floorf(ty),x1=x0+1<tw?x0+1:x0,y1=y0+1<th?y0+1:y0;float fu=tx-x0,fv=ty-y0;
    float color[4];for(int k=0;k<4;k++)color[k]=((1-fu)*(1-fv)*tex[4*(y0*tw+x0)+k]+fu*(1-fv)*tex[4*(y0*tw+x1)+k]+(1-fu)*fv*tex[4*(y1*tw+x0)+k]+fu*fv*tex[4*(y1*tw+x1)+k])/255.f;
-   float aa=mode==0?alpha:color[3]*alpha;if(mode==1){if(aa<.75f)continue;}if(mode>=5&&aa<.02f)continue;if(aa<.001f)continue;
+   float aa=mode==0?alpha:color[3]*alpha;if(mode==1){
+    // Alpha-tested fragments represent solid coverage after the cutout test.
+    // Legacy flag is only for reproducing the original archived renders.
+    if(aa<.75f)continue;
+    if(!(flags&0x10000))aa=1.f;
+   }if(mode>=5&&aa<.02f)continue;if(aa<.001f)continue;
    float light=1;if(!(flags&1)){float nx=w0*normal[3*i0]+w1*normal[3*i1]+w2*normal[3*i2],ny=w0*normal[3*i0+1]+w1*normal[3*i1+1]+w2*normal[3*i2+1],nz=w0*normal[3*i0+2]+w1*normal[3*i1+2]+w2*normal[3*i2+2];float len=sqrtf(nx*nx+ny*ny+nz*nz);float dot=len>0?(nx*.25f-ny*.35f+nz*.9028f)/len:0;light=.72f+.28f*fmaxf(0,dot);}
    float* dst=rgba+4*ix;
    for(int k=0;k<3;k++){float src=cl(color[k]*tint[k]*light,0,1);if(mode==3||mode==4)dst[k]=cl(dst[k]+src*aa,0,1);else if(mode==5||mode==6){float factor=mode==6?2:1;dst[k]=dst[k]*(1-aa+factor*src*aa);}else dst[k]=src*aa+dst[k]*(1-aa);}

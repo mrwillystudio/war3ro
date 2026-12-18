@@ -23,6 +23,28 @@ to the SHA-256 prefix printed by the packager. Only the final WebP files,
 loader, manifest and build tools belong in this repository. The last command
 validates the checked-in models without needing any game archives.
 
+# D02 monster preview corrections
+
+Rebuild the shared rasterizer before generating D02 assets. With renderer version 2,
+a fragment that passes the cutout test covers the pixel and writes depth unless
+the material disables it. Actual blend modes still blend. Apply each unit's
+opacity once after compositing and downsampling. The older C08 plan defaults
+to renderer version 1 to preserve the archived image hashes.
+
+```sh
+python -X utf8 tools/data-refresh/preview/test_raster.py
+python -X utf8 tools/data-refresh/preview/rebuild_previews.py --map D02.w3x --plan tools/data-refresh/preview/render-plan-70d02.json --work-dir ../mob-work --native-root ../native
+python -X utf8 tools/data-refresh/preview/package_refresh.py --write-from ../mob-work
+python -X utf8 tools/data-refresh/preview/package_refresh.py
+```
+
+Supply the extracted native asset tree with the pinned hashes for UNMR.
+The other five corrected monsters use the D02 map directly. Check the six
+images, then update the monster loader version in index.html to the printed
+SHA-256 prefix. The package verification checks the final opacity as well
+as each full image hash. The DOM test compares each live source record with
+the D02 plan.
+
 # Reproducing the 7.0c08 model previews
 
 These tools sample the map's actual classic MDX models and BLP textures. They

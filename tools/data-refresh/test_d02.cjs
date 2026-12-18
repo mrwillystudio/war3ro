@@ -3,6 +3,16 @@ const assert=require('node:assert/strict');
 module.exports=async function checkD02(w,route,checks){
   const db=w.RODB,d=w.document;
   const q=s=>d.querySelector(s);
+  const plan=require('./preview/render-plan-70d02.json');
+  assert.equal(db.meta.modelPreviewRefreshCount,plan.renderCount);
+  assert.equal(db.meta.modelPreviewReusedCount+plan.renderCount,db.monsters.length);
+  for(const [id,{id:raw,...source}] of Object.entries(plan.renders)){
+    const monster=db.monsters.find(m=>m.id===id);
+    assert.equal(raw,id);
+    assert.equal(db.assets[monster.portrait],'./atlas-models/70d02/'+id+'-'+source.previewSha256.slice(0,12)+'.webp');
+    assert.deepEqual(JSON.parse(JSON.stringify(monster.portraitSource)),source,id);
+  }
+  checks.push('D02 monster preview assets, model hashes and transparency evidence');
   const jobIds=new Set(db.jobs.map(j=>j.id));
   const items=new Map(db.items.map(i=>[i.id,i]));
   const skills=db.jobs.flatMap(j=>j.skills);

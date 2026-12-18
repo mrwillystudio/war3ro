@@ -1,0 +1,655 @@
+{
+  "sourceMapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+  "nativeSourceCommit": "842b1f155a4a0869783ac4bfc551b588ff9e8368",
+  "nativeSourceRepo": "WarRaft/War3.mpq",
+  "renderCount": 6,
+  "renders": {
+    "O00C": {
+      "model": "war3mapImported\\npc-Garm_APK.mdl",
+      "modelSha256": "51d01e6811f2af47d96591985cafe40e6cb7da33c5dddee524a449d86bbeb362",
+      "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+      "assetSource": "Ro-Online 7.0d02-v63 map",
+      "sequence": "Stand",
+      "frame": 250,
+      "kind": "Ro-Online 7.0d02 實際 MDX／BLP 靜態渲染",
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic",
+        "frontBaseline": 0,
+        "leftOffset": 12
+      },
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "teamColor": 10,
+      "teamColorSource": {
+        "status": "verified_main_map_instance",
+        "owner": "Player(10)",
+        "colorIndex": 10,
+        "sourceLines": [
+          3606,
+          98055
+        ],
+        "evidence": [
+          {
+            "line": 3606,
+            "function": "CreateUnitsForPlayer10",
+            "text": "set gg_unit_O00C_0116 = CreateUnit( p, 'O00C', -12048.3, -4639.8, 216.060 )"
+          },
+          {
+            "line": 98055,
+            "function": "InitCustomPlayerSlots",
+            "text": "call SetPlayerColor( Player(10), ConvertPlayerColor(10) )"
+          }
+        ],
+        "note": "Uses the main encounter placement, not passive display/template copies. Explicit SetUnitColor is preserved."
+      },
+      "missingTextures": [],
+      "missingParticleTextures": [],
+      "previewSha256": "deca7a703234a937971a1ea65d57c8180a6beb0641705854a25a7061f788f18a",
+      "size": [
+        512,
+        512
+      ],
+      "attachments": [],
+      "textureSources": [
+        {
+          "replaceableId": 0,
+          "path": "Garm_APK.blp",
+          "flags": 0,
+          "index": 0,
+          "found": true,
+          "sha256": "1a19b304e0c6460042b8232b8b08253a5333626c9f8de4bd1c34c3081c1f88da",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "hiddenHeroGlow": [],
+      "alphaBounds": [
+        47,
+        38,
+        464,
+        472
+      ],
+      "limitations": "靜態模型預覽，使用本版模型、待機骨架、貼圖與可見固定掛件；不包含粒子、拖尾、音效或完整施法特效。",
+      "rendererNotes": {
+        "opacity": "Apply unit alpha once to the resolved, resized image."
+      },
+      "runtimeColorSource": {
+        "file": "war3map.j",
+        "function": "Trig_Npc_Initialization_Actions",
+        "unitBindingLine": 55304,
+        "colorLine": 55329,
+        "call": "SetUnitVertexColorBJ(udg_u_npcMVP[9], 100.00, 100.00, 100.00, 10.00)",
+        "rgbPercent": [
+          100,
+          100,
+          100
+        ],
+        "transparencyPercent": 10,
+        "rgba": [
+          255,
+          255,
+          255,
+          229
+        ],
+        "alphaConversion": "PercentToInt(90,255): R2I(90 * 255 * 0.01) = 229",
+        "helperSourceUrl": "https://github.com/sumneko/w3x2lni/blob/82916514a12b7edb15252d42225cd8cc8ce61cfd/data/enUS-1.27.1/mpq/Scripts/Blizzard.j",
+        "helperLines": {
+          "PercentToInt": 1204,
+          "PercentTo255": 1218,
+          "SetUnitVertexColorBJ": 4688
+        }
+      },
+      "previewRGBA": [
+        255,
+        255,
+        255,
+        229
+      ],
+      "id": "O00C"
+    },
+    "UNMR": {
+      "model": "units\\undead\\ObsidianStatue\\ObsidianStatue.mdl",
+      "modelSha256": "775ab58846599da141a2af2cc470b00a28860a39d716a76368334cc0121e2337",
+      "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+      "assetSource": "Ro-Online 7.0d02-v63 + verified native dependencies",
+      "sequence": "Stand",
+      "frame": 33867,
+      "kind": "Ro-Online 7.0d02 實際 MDX／BLP 靜態渲染",
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic",
+        "frontBaseline": 0,
+        "leftOffset": 12
+      },
+      "modelColor": [
+        85,
+        110,
+        230
+      ],
+      "teamColor": 10,
+      "teamColorSource": {
+        "status": "verified_dynamic_spawn",
+        "owner": "Player(10)",
+        "colorIndex": 10,
+        "sourceLines": [
+          55286,
+          98055,
+          60385
+        ],
+        "evidence": [
+          {
+            "line": 55286,
+            "function": "Trig_Npc_Initialization_Actions",
+            "text": "set udg_NPC_PLAYER = Player(10)"
+          },
+          {
+            "line": 98055,
+            "function": "InitCustomPlayerSlots",
+            "text": "call SetPlayerColor( Player(10), ConvertPlayerColor(10) )"
+          },
+          {
+            "line": 60385,
+            "function": "NMR_Summon",
+            "text": "set udg_NMR_Boss = CreateUnit(udg_NPC_PLAYER, 'UNMR', -3008., 1568., 270.)"
+          }
+        ],
+        "note": "Dynamic encounter creates the unit for udg_NPC_PLAYER."
+      },
+      "missingTextures": [],
+      "missingParticleTextures": [],
+      "previewSha256": "ef797994b418c68b30c55bfc23892eb6a3a5e87197993fc297f968540d9855f7",
+      "size": [
+        512,
+        512
+      ],
+      "attachments": [],
+      "textureSources": [
+        {
+          "replaceableId": 0,
+          "path": "units\\Undead\\ObsidianStatue\\DestroyerNew.blp",
+          "flags": 0,
+          "index": 0,
+          "found": true,
+          "sha256": "cad8d286b0d49c1e337d7126a81a78fe82f45e1bfe898795dd5a7d800140596d",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "Textures\\Zap1.blp",
+          "flags": 0,
+          "index": 1,
+          "found": true,
+          "sha256": "eee0fa72bdc07c8c64d74afdf8f8dc1b7232f226d2b78f0307cb46dd7cef38fa",
+          "size": [
+            128,
+            64
+          ]
+        },
+        {
+          "replaceableId": 1,
+          "path": "ReplaceableTextures\\teamcolor\\teamcolor10.blp",
+          "flags": 0,
+          "originalPath": "",
+          "index": 2,
+          "found": true,
+          "sha256": "1349b880e72ba8c3dbbcc3629a43b689e19ed2fcceaf282c58f094e45e43770d",
+          "size": [
+            8,
+            8
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "Textures\\NewZigguratscarycreepytex.blp",
+          "flags": 0,
+          "index": 3,
+          "found": true,
+          "sha256": "f5dc912645e03d9e123a2a75509f973a315abd457108622b891a7e285501c51d",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "Textures\\BloodWhiteSmall.blp",
+          "flags": 0,
+          "index": 4,
+          "found": true,
+          "sha256": "d33c2300a8b3b31e818fd7283de05ef0dacf11d9a9d0031efdcab7e6ebd3cbc0",
+          "size": [
+            16,
+            16
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "Textures\\LightningBall.blp",
+          "flags": 0,
+          "index": 5,
+          "found": true,
+          "sha256": "5c5598e31a3df29691e736c2966f4f581f9b9ff3f1c547c7a5e0c26d6ca351f7",
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "units\\Undead\\ObsidianStatue\\StatueGlow.blp",
+          "flags": 0,
+          "index": 6,
+          "found": true,
+          "sha256": "7dea7fc8245091ae00463705d90fadc00d9469847c4b4924915c7b833225e57b",
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "Textures\\ObsidianStatue.blp",
+          "flags": 0,
+          "index": 7,
+          "found": true,
+          "sha256": "13241ffbbfa0e6c72d6389f47da841185c1c4a6fd645205626b82425291fb41f",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "hiddenHeroGlow": [],
+      "alphaBounds": [
+        112,
+        38,
+        409,
+        473
+      ],
+      "limitations": "靜態模型預覽，使用本版模型、待機骨架、貼圖與可見固定掛件；不包含粒子、拖尾、音效或完整施法特效。",
+      "rendererNotes": {
+        "opacity": "Apply unit alpha once to the resolved, resized image."
+      },
+      "nativeSourceCommit": "842b1f155a4a0869783ac4bfc551b588ff9e8368",
+      "runtimeColorSource": {
+        "file": "war3map.j",
+        "function": "NMR_Summon",
+        "createUnitLine": 60385,
+        "colorLine": 60392,
+        "rgba": [
+          85,
+          110,
+          230,
+          217
+        ]
+      },
+      "previewRGBA": [
+        85,
+        110,
+        230,
+        217
+      ],
+      "id": "UNMR"
+    },
+    "uswb": {
+      "model": "war3mapImported\\npc-LoliRuri.mdl",
+      "modelSha256": "2244e5aa76cb88fb1173a10c8bdc78501c7a214b2d09746181dee52f1046b0e5",
+      "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+      "assetSource": "Ro-Online 7.0d02-v63 map",
+      "sequence": "Stand",
+      "frame": 1082.75,
+      "kind": "Ro-Online 7.0d02 實際 MDX／BLP 靜態渲染",
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic",
+        "frontBaseline": 0,
+        "leftOffset": 12
+      },
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "teamColor": 10,
+      "teamColorSource": {
+        "status": "verified_main_map_instance",
+        "owner": "Player(10)",
+        "colorIndex": 10,
+        "sourceLines": [
+          3551,
+          98055
+        ],
+        "evidence": [
+          {
+            "line": 3551,
+            "function": "CreateUnitsForPlayer10",
+            "text": "set u = CreateUnit( p, 'uswb', 17018.6, -16520.2, 224.489 )"
+          },
+          {
+            "line": 98055,
+            "function": "InitCustomPlayerSlots",
+            "text": "call SetPlayerColor( Player(10), ConvertPlayerColor(10) )"
+          }
+        ],
+        "note": "Uses the main encounter placement, not passive display/template copies. Explicit SetUnitColor is preserved."
+      },
+      "missingTextures": [],
+      "missingParticleTextures": [],
+      "previewSha256": "47e0710dd7c9215dcf2e6f1f96ce82e2eafa729f00532ba64228e69f5632af88",
+      "size": [
+        512,
+        512
+      ],
+      "attachments": [],
+      "textureSources": [
+        {
+          "replaceableId": 0,
+          "path": "LoliRuriCoth.blp",
+          "flags": 3,
+          "index": 0,
+          "found": true,
+          "sha256": "81b5351062f90517d149f1f7887a7ae9201fcd7bb892127a016360e3e64e06a3",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "LoliRuriMoon.blp",
+          "flags": 3,
+          "index": 1,
+          "found": true,
+          "sha256": "59a868dc99be81053b44dc07d54a241016fe5ff6aabde713c268eb29839d6368",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "hiddenHeroGlow": [],
+      "alphaBounds": [
+        85,
+        38,
+        426,
+        473
+      ],
+      "limitations": "靜態模型預覽，使用本版模型、待機骨架、貼圖與可見固定掛件；不包含粒子、拖尾、音效或完整施法特效。",
+      "rendererNotes": {
+        "cutout": "Depth and solid coverage after material alpha test."
+      },
+      "id": "uswb"
+    },
+    "u00F": {
+      "model": "war3mapImported\\npc-Gryphon.mdl",
+      "modelSha256": "e144836493d59c233e1f445f3692b803f56ce34b278fc2b5c2c64bcb842fa257",
+      "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+      "assetSource": "Ro-Online 7.0d02-v63 map",
+      "sequence": "Stand",
+      "frame": 3833,
+      "kind": "Ro-Online 7.0d02 實際 MDX／BLP 靜態渲染",
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic",
+        "frontBaseline": 0,
+        "leftOffset": 12
+      },
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "teamColor": 4,
+      "teamColorSource": {
+        "status": "verified_main_map_instance",
+        "owner": "Player(10)",
+        "colorIndex": 4,
+        "sourceLines": [
+          3598,
+          98055,
+          3599
+        ],
+        "evidence": [
+          {
+            "line": 3598,
+            "function": "CreateUnitsForPlayer10",
+            "text": "set u = CreateUnit( p, 'u00F', 3590.3, -16267.7, 271.040 )"
+          },
+          {
+            "line": 98055,
+            "function": "InitCustomPlayerSlots",
+            "text": "call SetPlayerColor( Player(10), ConvertPlayerColor(10) )"
+          },
+          {
+            "line": 3599,
+            "function": "CreateUnitsForPlayer10",
+            "text": "call SetUnitColor( u, ConvertPlayerColor(4) )"
+          }
+        ],
+        "note": "Uses the main encounter placement, not passive display/template copies. Explicit SetUnitColor is preserved."
+      },
+      "missingTextures": [],
+      "missingParticleTextures": [],
+      "previewSha256": "c0c92d0202d5f12cc83871c43d2139ef8ae0132583256e66b9fb8cf8dc9e9da3",
+      "size": [
+        512,
+        512
+      ],
+      "attachments": [],
+      "textureSources": [
+        {
+          "replaceableId": 0,
+          "path": "GRYPHON_SKIN01.BLP",
+          "flags": 0,
+          "index": 0,
+          "found": true,
+          "sha256": "34b1c04c4778da9b94efea4617ae86036f92843dfd9f67c1d88981daaf29d0ad",
+          "size": [
+            256,
+            256
+          ]
+        },
+        {
+          "replaceableId": 0,
+          "path": "GRYPHON_SKIN02.BLP",
+          "flags": 0,
+          "index": 1,
+          "found": true,
+          "sha256": "9bd7ea7c20b42321085726c4cda0f632bbcbf3ad2b37f0817280fa460c4e7cc5",
+          "size": [
+            128,
+            256
+          ]
+        }
+      ],
+      "hiddenHeroGlow": [],
+      "alphaBounds": [
+        41,
+        154,
+        471,
+        357
+      ],
+      "limitations": "靜態模型預覽，使用本版模型、待機骨架、貼圖與可見固定掛件；不包含粒子、拖尾、音效或完整施法特效。",
+      "rendererNotes": {
+        "cutout": "Depth and solid coverage after material alpha test."
+      },
+      "id": "u00F"
+    },
+    "n02G": {
+      "model": "war3mapImported\\npc-Bee.mdl",
+      "modelSha256": "aee14fa038e90d02485603089930901afb88a1c205f371bdebb44c060174fefb",
+      "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+      "assetSource": "Ro-Online 7.0d02-v63 map",
+      "sequence": "Stand",
+      "frame": 250,
+      "kind": "Ro-Online 7.0d02 實際 MDX／BLP 靜態渲染",
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic",
+        "frontBaseline": 0,
+        "leftOffset": 12
+      },
+      "modelColor": [
+        255,
+        255,
+        255
+      ],
+      "teamColor": 10,
+      "teamColorSource": {
+        "status": "verified_main_map_instance",
+        "owner": "Player(10)",
+        "colorIndex": 10,
+        "sourceLines": [
+          4374,
+          98055
+        ],
+        "evidence": [
+          {
+            "line": 4374,
+            "function": "CreateUnitsForPlayer10",
+            "text": "set u = CreateUnit( p, 'n02G', 5119.5, -16726.0, 234.180 )"
+          },
+          {
+            "line": 98055,
+            "function": "InitCustomPlayerSlots",
+            "text": "call SetPlayerColor( Player(10), ConvertPlayerColor(10) )"
+          }
+        ],
+        "note": "Uses the main encounter placement, not passive display/template copies. Explicit SetUnitColor is preserved."
+      },
+      "missingTextures": [],
+      "missingParticleTextures": [],
+      "previewSha256": "adedc9ae5f9fd336bafbd70b76bf6fb57c3bbe11cf0d1f6da07712fb010da65b",
+      "size": [
+        512,
+        512
+      ],
+      "attachments": [],
+      "textureSources": [
+        {
+          "replaceableId": 0,
+          "path": "Bee.blp",
+          "flags": 0,
+          "index": 0,
+          "found": true,
+          "sha256": "13bac7f67d6ef90ca074f6070d0deeabf2371d2503f65364c5dc273cebe2e847",
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "hiddenHeroGlow": [],
+      "alphaBounds": [
+        41,
+        38,
+        470,
+        471
+      ],
+      "limitations": "靜態模型預覽，使用本版模型、待機骨架、貼圖與可見固定掛件；不包含粒子、拖尾、音效或完整施法特效。",
+      "rendererNotes": {
+        "cutout": "Depth and solid coverage after material alpha test."
+      },
+      "id": "n02G"
+    },
+    "n02H": {
+      "model": "war3mapImported\\npc-Bee.mdl",
+      "modelSha256": "aee14fa038e90d02485603089930901afb88a1c205f371bdebb44c060174fefb",
+      "mapSha256": "e742a531028e4a84e39a4670d03c5ee364ac0a1156638880f34a8b633acc21f2",
+      "assetSource": "Ro-Online 7.0d02-v63 map",
+      "sequence": "Stand",
+      "frame": 250,
+      "kind": "Ro-Online 7.0d02 實際 MDX／BLP 靜態渲染",
+      "camera": {
+        "yaw": 12,
+        "pitch": 16,
+        "projection": "orthographic",
+        "frontBaseline": 0,
+        "leftOffset": 12
+      },
+      "modelColor": [
+        255,
+        0,
+        255
+      ],
+      "teamColor": 10,
+      "teamColorSource": {
+        "status": "verified_main_map_instance",
+        "owner": "Player(10)",
+        "colorIndex": 10,
+        "sourceLines": [
+          4093,
+          98055
+        ],
+        "evidence": [
+          {
+            "line": 4093,
+            "function": "CreateUnitsForPlayer10",
+            "text": "set u = CreateUnit( p, 'n02H', 5599.6, -17120.9, 119.654 )"
+          },
+          {
+            "line": 98055,
+            "function": "InitCustomPlayerSlots",
+            "text": "call SetPlayerColor( Player(10), ConvertPlayerColor(10) )"
+          }
+        ],
+        "note": "Uses the main encounter placement, not passive display/template copies. Explicit SetUnitColor is preserved."
+      },
+      "missingTextures": [],
+      "missingParticleTextures": [],
+      "previewSha256": "64bf0a27dc66e78db0ac50f992adf3b29d3c90ebe596bfd139550ff708fe0bc3",
+      "size": [
+        512,
+        512
+      ],
+      "attachments": [],
+      "textureSources": [
+        {
+          "replaceableId": 0,
+          "path": "Bee.blp",
+          "flags": 0,
+          "index": 0,
+          "found": true,
+          "sha256": "13bac7f67d6ef90ca074f6070d0deeabf2371d2503f65364c5dc273cebe2e847",
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "hiddenHeroGlow": [],
+      "alphaBounds": [
+        41,
+        38,
+        470,
+        471
+      ],
+      "limitations": "靜態模型預覽，使用本版模型、待機骨架、貼圖與可見固定掛件；不包含粒子、拖尾、音效或完整施法特效。",
+      "rendererNotes": {
+        "cutout": "Depth and solid coverage after material alpha test."
+      },
+      "id": "n02H"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "node": "v24.20.0"
+  },
+  "rendererVersion": 2
+}
