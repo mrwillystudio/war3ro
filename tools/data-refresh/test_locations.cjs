@@ -53,10 +53,10 @@ module.exports = async function checkLocations(w,route,checks) {
   }
   assert(M.get('n00E').placements.every(p=>p.area==='zone-40'));
   assert(M.get('otau').zones.includes('zone-20'));
-  assert.deepEqual(Array.from(M.get('otau').placements,p=>p.line),[3699,3911,3912,3930,3975,4017,4018,4052,4071,4072]);
+  assert.deepEqual(Array.from(M.get('otau').placements,p=>p.line),[3702,3914,3915,3933,3978,4020,4021,4055,4074,4075]);
   assert(M.get('otau').placements.every(p=>p.area==='zone-20'&&p.floor==='B1'));
   assert.equal(M.get('u008').zones.includes('zone-1'),false);
-  checks.push('7.0c08 coordinates, manual corrections, event pools and area names');
+  checks.push('7.0d02 coordinates, manual corrections, event pools and area names');
 
   await route('#world');
   assert.equal(pins('#world-map').length,lines.size);

@@ -16,7 +16,7 @@ function make(url,width=1440){return new JSDOM(fs.readFileSync(path.join(root,'i
   Object.entries(storage).forEach(([k,v])=>w.localStorage.setItem(k,v));
 }});}
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-async function ready(dom){for(let n=0;n<150;n++){if(dom.window.RODB?.meta.version==='Ro-Online 7.0c08'&&dom.window.document.querySelector('#main')?.textContent.trim())return;await delay(20);}throw Error('site did not initialize: '+errors.join('\n'));}
+async function ready(dom){for(let n=0;n<150;n++){if(dom.window.RODB?.meta.version==='Ro-Online 7.0d02'&&dom.window.document.querySelector('#main')?.textContent.trim())return;await delay(20);}throw Error('site did not initialize: '+errors.join('\n'));}
 (async()=>{
  let dom=make('https://atlas.test/#items/i/I05U');await ready(dom);let w=dom.window,d=w.document;
  const text=()=>d.querySelector('#detail-inner').textContent;
@@ -36,6 +36,7 @@ async function ready(dom){for(let n=0;n<150;n++){if(dom.window.RODB?.meta.versio
  for(const hash of ['#cards','#sockets','#sets','#world','#world?p=workspace','#about']){await route(hash);checks.push('route '+hash);}
  await require('./test_locations.cjs')(w,route,checks);
  await require('./test_search.cjs')(w,route,checks);
+ await require('./test_d02.cjs')(w,route,checks);
  await route('#world?p=workspace');assert(d.querySelector('.workspace-heading'));checks.push('hidden workspace available');
  const point=d.querySelector('#world-map [data-action="map-point"]');
  assert(point,'actual world map point');point.click();await delay(30);
@@ -55,7 +56,7 @@ async function ready(dom){for(let n=0;n<150;n++){if(dom.window.RODB?.meta.versio
  await route('#items/i/I05U');assert(text().includes('5,000 Zeny'));
  assert.equal(d.querySelector('#detail-inner [data-action="favorite"]').getAttribute('aria-pressed'),'true');
  checks.push('mobile item detail and persisted favorite');
- assert(d.querySelector('title').textContent.includes('7.0c08'));
- assert.equal(w.RODB.items.length,988);assert.equal(w.RODB.monsters.length,189);checks.push('production loader uses current dataset');
+ assert(d.querySelector('title').textContent.includes('7.0d02'));
+ assert.equal(w.RODB.items.length,989);assert.equal(w.RODB.monsters.length,189);checks.push('production loader uses current dataset');
  const report={passed:errors.length===0,environment:'isolated DOM execution of actual production scripts',visualLayoutTested:false,checks,errors};fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));w.close();assert(report.passed);
 })().catch(e=>{console.error(e);process.exitCode=1;});
