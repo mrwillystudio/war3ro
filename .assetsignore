@@ -6,3 +6,5 @@
 !atlas-data/**
 !atlas-models/
 !atlas-models/**
+!as26/
+!as26/index.html
